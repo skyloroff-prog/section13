@@ -1217,6 +1217,7 @@ window.SITE = {
   var nombre = function (n) { return Number(n || 0).toLocaleString("fr-FR"); };
   var nomFichier = function (n) { return typeof n === "string" && /^[\w.\-]+$/.test(n) ? n : null; };
   function urlImage(nom, enDirect) {
+    if (typeof nom === "string" && /^https:\/\/[^\s"'<>]+$/.test(nom)) return nom; // image en lien (article ajouté en jeu)
     nom = nomFichier(nom); if (!nom) return null;
     if (enDirect && S.donnees && S.donnees.images) return S.donnees.images + encodeURIComponent(nom);
     if (IMGS) return IMGS[nom] || null;
