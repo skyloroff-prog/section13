@@ -877,9 +877,10 @@ window.SITE = {
   },
 
   // Données publiées par la ressource s13_site du serveur (joueurs, boutique, staff).
-  // Le site les relit toutes les 2 minutes ; sans elles, il affiche la dernière copie intégrée.
+  // Le site les relit toutes les minutes, sans rechargement ; sans elles, il affiche la dernière copie intégrée.
   donnees: {
     url: "https://raw.githubusercontent.com/skyloroff-prog/section13/donnees/donnees.json",
+    api: "https://api.github.com/repos/skyloroff-prog/section13/contents/donnees.json?ref=donnees",
     images: "https://raw.githubusercontent.com/skyloroff-prog/section13/donnees/img/"
   },
 
@@ -1327,20 +1328,35 @@ window.SITE = {
   function rendreTout(d, enDirect) { rendreBoutique(d, enDirect); rendreStaff(d, enDirect); rendreStatut(d, enDirect); }
   if (COPIE) rendreTout(COPIE, false); else rendreStatut(null, false);
 
+  // Données en direct : l'API GitHub (à jour en moins d'une minute) ; si elle refuse (limite atteinte), le lien raw (cache ~5 min).
+  // La page se met à jour toute seule, sans rechargement, et seulement si la boutique ou le staff ont changé.
+  var signature = null, apiBloquee = 0;
+  function appliquerDonnees(d) {
+    if (!d || typeof d.maj !== "number") return;
+    var sig = JSON.stringify([d.boutique, d.staff, d.etat]);
+    var premier = !direct;
+    direct = d;
+    if (sig === signature) { rendreStatut(d, true); return; }
+    signature = sig;
+    rendreTout(d, true);
+    if (!premier) tous("#vue-boutique [data-reveal], #vue-staff [data-reveal]").forEach(function (el) { el.classList.add("vu"); });
+  }
   function charger() {
     if (!S.donnees || !S.donnees.url || !window.fetch) return;
-    fetch(S.donnees.url + "?t=" + Date.now(), { cache: "no-store" })
-      .then(function (r) { if (!r.ok) throw new Error(r.status); return r.json(); })
-      .then(function (d) {
-        if (!d || typeof d.maj !== "number") return;
-        var neuf = !direct || direct.maj !== d.maj;
-        direct = d;
-        if (neuf) rendreTout(d, true); else rendreStatut(d, true);
+    var viaApi = S.donnees.api && Date.now() > apiBloquee;
+    var req = viaApi
+      ? fetch(S.donnees.api, { cache: "no-cache", headers: { Accept: "application/vnd.github.raw+json" } })
+      : fetch(S.donnees.url + "?t=" + Date.now(), { cache: "no-store" });
+    req.then(function (r) {
+        if (!r.ok) { if (viaApi) { apiBloquee = Date.now() + 15 * 60000; } throw new Error(r.status); }
+        return r.json();
       })
+      .then(appliquerDonnees)
       .catch(function () { if (direct) rendreStatut(direct, true); });
   }
   charger();
-  setInterval(charger, 120000);
+  setInterval(function () { if (!document.hidden) charger(); }, 60000);
+  document.addEventListener("visibilitychange", function () { if (!document.hidden) charger(); });
 
   // ---------- Navigation entre les vues (ancre de l'adresse) ----------
   var VUES = ["accueil", "reglement", "armees", "guide", "boutique", "staff", "faq"], vue = null;
