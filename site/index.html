@@ -103,7 +103,7 @@ img { max-width: 100%; }
 .etapes h3 { font-size: 18px; margin: 10px 0 6px; }
 .etapes p { margin: 0; color: var(--texte-2); font-size: 15px; }
 
-.bande-armees { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 1px; background: var(--ligne); border: 1px solid var(--ligne); }
+.bande-armees { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 1px; background: var(--ligne); border: 1px solid var(--ligne); }
 .bande-armees a { background: var(--fond); padding: 22px 20px 24px; text-decoration: none; border-top: 4px solid var(--c); min-width: 0; }
 .bande-armees a:hover { background: var(--surface); }
 .bande-armees b { font-family: var(--titre); font-weight: 400; font-size: 40px; line-height: 1; color: var(--c-txt); }
@@ -447,7 +447,7 @@ kbd.cle { transition: transform .12s ease, border-bottom-width .12s ease; }
   .liens a { padding: 12px 0; border-bottom: 1px solid var(--ligne); }
   .liens a.actif { border-bottom-color: var(--ligne); }
   .menu-btn { display: block; }
-  .bande-armees { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .bande-armees { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .etapes { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 24px; }
 }
 @media (max-width: 960px) {
@@ -474,7 +474,6 @@ kbd.cle { transition: transform .12s ease, border-bottom-width .12s ease; }
   .marque .titre { font-size: 19px; }
   .etapes, .jeu, .deux, .cartes { grid-template-columns: 1fr; }
   .bande-armees { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-  .bande-armees a:last-child { grid-column: 1 / -1; }
   .parties { grid-template-columns: repeat(2, 1fr); }
   .appel-regles, .candidature { padding: 28px 20px; }
   .article { grid-template-columns: 1fr; gap: 6px; }
@@ -533,7 +532,7 @@ kbd.cle { transition: transform .12s ease, border-bottom-width .12s ease; }
     </section>
 
     <section class="bloc">
-      <div class="bloc-tete"><div><div class="etiquette">Cinq armées</div><h2 class="titre">Choisis ton camp</h2></div><a href="#armees">Voir toutes les armées</a></div>
+      <div class="bloc-tete"><div><div class="etiquette">Quatre armées</div><h2 class="titre">Choisis ton camp</h2></div><a href="#armees">Voir toutes les armées</a></div>
       <div class="bande-armees" id="bande-armees"></div>
     </section>
 
@@ -865,9 +864,9 @@ window.REGLEMENT = {
 window.SITE = {
   // État du serveur : ferme = true affiche le bandeau « fermé » et grise le bouton de connexion.
   etat: {
-    ferme: true,
-    titre: "Serveur fermé : la V2 arrive",
-    texte: "Le serveur est fermé le temps de préparer la V2 de Section 13. La date de réouverture sera annoncée sur le Discord."
+    ferme: false,
+    titre: "Bêta V2 ouverte",
+    texte: "La V2 de Section 13 est ouverte depuis le 11 décembre à 20 h. Connecte-toi avec la commande ci-dessous."
   },
   liens: {
     discord: "https://discord.gg/section13",
@@ -885,12 +884,12 @@ window.SITE = {
   },
 
   accueil: {
-    accroche: ["Cinq armées.", "Une île."],
+    accroche: ["Quatre armées.", "Une île."],
     texte: "Section 13 est un serveur RP militaire sur FiveM. Engage-toi dans une armée, monte en grade, prends des points de capture, escorte des convois et pilote chars et hélicoptères. Ici le RP passe avant le gunfight.",
     etapes: [
       { t: "Rejoins le Discord", p: "Annonces, tickets, recrutements des armées : tout passe par le Discord Section 13." },
       { t: "Lis le règlement", p: "HRP, RP et Armées. Chaque article est numéroté : le staff s'y réfère en ticket." },
-      { t: "Choisis ton armée", p: "UAF, REF, UFF, EDO ou IC. Tu commences Soldat, la suite se mérite." },
+      { t: "Choisis ton armée", p: "UAF, UFF, IC ou OPI. Tu commences au premier grade, la suite se mérite." },
       { t: "Connecte-toi", p: "Dans FiveM, touche F8 puis tape la commande de connexion ci-dessous." }
     ],
     jeu: [
@@ -902,26 +901,22 @@ window.SITE = {
   },
 
   armees: [
-    { code: "UAF", nom: "Armée française", couleur: "#2b5fd9", devise: "Honneur — Discipline — Loyauté",
+    { code: "UAF", nom: "Armée française", couleur: "#2b5fd9", devise: "Honneur, Discipline, Loyauté",
       texte: "Une chaîne de commandement complète, dix régiments spécialisés et des opérations préparées.",
       propose: ["Une hiérarchie complète, du Soldat au Général d'armée", "Dix régiments : infanterie, blindés, artillerie, hélicoptères, génie, médical", "Des formations, des brevets et des promotions au mérite", "Des opérations briefées et débriefées"],
       attend: ["Respect de la hiérarchie et de tous les soldats", "Discipline", "Présence régulière"] },
-    { code: "REF", nom: "Armée russe", couleur: "#d23a3a", devise: "Служить России — Servir la Russie",
-      texte: "Tu veux une armée organisée et disciplinée ? Rejoins les rangs de l'armée russe.",
-      propose: ["Une hiérarchie complète", "Des formations et entraînements", "Des missions et opérations", "Des promotions selon ton mérite", "Une vraie cohésion entre soldats"],
-      attend: ["Respect envers la hiérarchie et tous les soldats", "Discipline et maturité", "Investissement dans l'armée", "Cohésion d'équipe"] },
     { code: "UFF", nom: "US Army", couleur: "#287a43", devise: "This We'll Defend",
       texte: "Une hiérarchie claire, des unités spécialisées et des opérations préparées.",
       propose: ["Une chaîne de commandement complète, du Private au General", "Huit unités, de l'infanterie aux Rangers et aux pilotes du 160th", "Des formations, des brevets et des promotions au mérite", "Des opérations briefées et débriefées"],
       attend: ["Respect et discipline", "Présence régulière", "Esprit d'équipe"] },
-    { code: "EDO", nom: "L'Empire de l'Ouest", couleur: "#c81e1e", devise: "Faire entendre le nom E.D.O",
-      texte: "Discrets, disciplinés, impitoyables dans leur réputation. Pas là pour suivre les règles d'un monde corrompu : là pour imposer leur propre vision.",
-      propose: ["Loyauté absolue envers l'organisation", "Discipline et respect de la hiérarchie", "Discrétion et identité protégée", "Une histoire collective à écrire"],
-      attend: ["Des soldats sérieux, actifs et investis", "Capables d'incarner leur grade"] },
     { code: "IC", nom: "L'Insurrection du Chaos", couleur: "#8e44ad", devise: "Ce qui se passe à l'Insurrection reste à l'Insurrection",
-      texte: "Organisée, armée et déterminée, l'Insurrection du Chaos opère depuis l'aéroport et n'obéit qu'à son propre commandement.",
+      texte: "Organisée, armée et déterminée, l'Insurrection du Chaos tient sa base au nord de l'île et n'obéit qu'à son propre commandement.",
       propose: ["Loyauté envers l'Insurrection", "Discipline et respect de la hiérarchie", "Discrétion", "Des régiments dont tu écris l'histoire"],
-      attend: ["Des soldats sérieux et investis", "Lire le règlement, puis postuler dans le salon des candidatures"] }
+      attend: ["Des soldats sérieux et investis", "Lire le règlement, puis postuler dans le salon des candidatures"] },
+    { code: "OPI", nom: "Organisme de Paix Interarmée", couleur: "#20a8c8", devise: "Protéger sans prendre parti",
+      texte: "Entre les armées qui s'affrontent, une force reste neutre. L'OPI ne prend aucun camp : elle s'interpose, protège, soigne et fait respecter les accords depuis son bunker de la côte nord-est.",
+      propose: ["Sept unités : infanterie, reconnaissance, génie, santé, aéromobile, navale et prévôté", "Tenir les zones neutres et les points de contrôle", "Escorter, négocier, faire baisser la tension", "Soigner les blessés, quel que soit leur camp"],
+      attend: ["Calme et sang-froid, même sous la pression", "Respect de la hiérarchie et de la neutralité", "Discipline et maturité"] }
   ],
 
   // Guide du soldat : touches par défaut (clavier AZERTY), commandes, spécialités, progression.
@@ -968,8 +963,8 @@ window.SITE = {
 
   // Questions fréquentes. « art. 7.12 » devient un lien vers l'article.
   faq: [
-    { q: "Comment rejoindre une armée ?", r: "Rejoins le Discord Section 13 et postule auprès de l'armée de ton choix. Ton personnage commence au grade de Soldat (art. 9.1)." },
-    { q: "Le serveur est fermé : quand rouvre-t-il ?", r: "Le serveur prépare sa V2. La date de réouverture sera annoncée sur le Discord : reste dessus pour ne pas la rater." },
+    { q: "Comment rejoindre une armée ?", r: "Rejoins le Discord Section 13 et postule auprès de l'armée de ton choix : UAF, UFF, IC ou OPI. Ton personnage commence au premier grade (art. 9.1)." },
+    { q: "Le serveur est ouvert ?", r: "Oui : la bêta de la V2 est ouverte depuis le 11 décembre à 20 h. Connecte-toi avec connect cfx.re/join/xllqzym dans la console F8." },
     { q: "Comment me connecter ?", r: "Ouvre FiveM, appuie sur F8 et tape la commande de connexion affichée sur l'accueil." },
     { q: "J'ai crash au milieu d'une zone, je peux me faire prendre en otage à la reconnexion ?", r: "Non. Fais un /report pour prévenir le staff, demande une téléportation à ta base si besoin, et l'adversaire te laisse repartir (art. 11.5)." },
     { q: "Comment signaler un joueur ?", r: "En jeu avec /report, ou par ticket sur le Discord avec un REC de la scène complète, audio des deux côtés (art. 3.5)." },
@@ -1312,17 +1307,16 @@ window.SITE = {
   }
 
   function rendreStatut(d, enDirect) {
-    var etat = (d && d.etat) || S.etat;
+    var etat = S.etat;
     $("etat").hidden = !etat.ferme;
     if (etat.ferme) { $("etat-titre").textContent = etat.titre; $("etat-texte").textContent = etat.texte; }
     var st = $("statut"), cn = $("compteur-nav");
-    if (!enDirect || !d.serveur) { st.hidden = true; cn.hidden = true; return; }
-    var vieux = Date.now() / 1000 - d.maj > 1500;
+    var vieux = !enDirect || !d.serveur || Date.now() / 1000 - d.maj > 1500;
     st.hidden = false;
-    st.className = "statut " + (etat.ferme ? "ferme" : vieux ? "" : "ouvert");
-    st.querySelector("span").innerHTML = etat.ferme ? "Serveur fermé · V2 en préparation" : vieux ? "Serveur hors ligne" : "<b>" + nombre(d.serveur.joueurs) + " / " + nombre(d.serveur.max) + "</b> joueurs connectés";
+    st.className = "statut " + (etat.ferme ? "ferme" : "ouvert");
+    st.querySelector("span").innerHTML = etat.ferme ? "Serveur fermé · V2 en préparation" : vieux ? "<b>Serveur ouvert</b> · Bêta V2" : "<b>" + nombre(d.serveur.joueurs) + " / " + nombre(d.serveur.max) + "</b> joueurs connectés";
     cn.hidden = etat.ferme || vieux;
-    cn.querySelector("span").textContent = nombre(d.serveur.joueurs) + " / " + nombre(d.serveur.max);
+    if (!vieux) cn.querySelector("span").textContent = nombre(d.serveur.joueurs) + " / " + nombre(d.serveur.max);
   }
 
   function rendreTout(d, enDirect) { rendreBoutique(d, enDirect); rendreStaff(d, enDirect); rendreStatut(d, enDirect); }
