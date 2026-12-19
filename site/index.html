@@ -847,7 +847,7 @@ main[data-vue] { position: relative; isolation: isolate; }
 
 <footer class="pied">
   <div class="cadre">
-    <div><a class="marque-pied" href="#accueil"><img id="logo-pied" width="875" height="384" alt="Next States"></a><p>Serveur FiveM de roleplay américain. Next States n'est affilié ni à Rockstar Games ni à Cfx.re.</p></div>
+    <div><a class="marque-pied" id="marque-pied" href="#accueil" aria-label="Next States, accueil"></a><p>Serveur FiveM de roleplay américain. Next States n'est affilié ni à Rockstar Games ni à Cfx.re.</p></div>
     <div><h4 class="etiquette">Le site</h4><ul><li><a href="#accueil">Accueil</a></li><li><a href="#ville">La ville</a></li><li><a href="#metiers">Métiers</a></li><li><a href="#boutique">Boutique</a></li><li><a href="#reglement">Règlement</a></li><li><a href="#staff">Staff</a></li><li><a href="#faq">FAQ</a></li></ul></div>
     <div><h4 class="etiquette">Nous suivre</h4><ul><li><a class="lien-discord" href="#" target="_blank" rel="noopener">Discord</a></li></ul></div>
   </div>
@@ -1450,7 +1450,8 @@ window.SITE = {
   // Éclat doré du logo : le reflet ne touche que les lettres (masque = le logo lui-même), rejoué au survol
   var hl = $("hero-logo"), hlImg = hl.querySelector("img");
   hl.style.setProperty("--logo", 'url("' + hlImg.src + '")');
-  $("logo-pied").src = hlImg.src; // même image que le héros, intégrée une seule fois
+  // Logo du pied de page : copie de l'image du héros (intégrée une seule fois dans la page)
+  var lp = hlImg.cloneNode(); lp.alt = ""; lp.removeAttribute("fetchpriority"); lp.loading = "lazy"; $("marque-pied").appendChild(lp);
   hl.addEventListener("pointerenter", function () { hl.classList.remove("brille"); void hl.offsetWidth; hl.classList.add("brille"); });
   // Ville en deux plans : elle glisse un peu avec la souris (le plan avant bouge plus que le fond)
   var horizon = $("horizon");
