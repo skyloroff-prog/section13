@@ -527,11 +527,10 @@ html { scrollbar-color: #3a3326 var(--fond-2); }
 .rubrique:hover .voir svg { transform: translateX(5px); }
 
 /* Projecteur doré qui suit le curseur (position donnée par le script) */
-.spot, .article, .faq > div, .roles > div, .bande-armees a { position: relative; }
-.spot::after, .article::after, .faq > div::after, .roles > div::after, .bande-armees a::after { content: ""; position: absolute; inset: 0; pointer-events: none; opacity: 0; transition: opacity .35s ease;
+.spot, .article, .faq > div, .roles > div { position: relative; }
+.spot::after, .article::after, .faq > div::after, .roles > div::after { content: ""; position: absolute; inset: 0; pointer-events: none; opacity: 0; transition: opacity .35s ease;
   background: radial-gradient(260px circle at var(--mx, 50%) var(--my, 50%), rgba(217, 170, 69, .13), transparent 70%); }
-.spot:hover::after, .article:hover::after, .faq > div:hover::after, .roles > div:hover::after, .bande-armees a:hover::after { opacity: 1; }
-.bande-armees a::after { z-index: 1; }
+.spot:hover::after, .article:hover::after, .faq > div:hover::after, .roles > div:hover::after { opacity: 1; }
 
 /* Cartes de la boutique : elles se soulèvent, l'image avance, le liseré doré se trace */
 .article-b, .vip-carte { transition: transform .45s var(--sortie), box-shadow .45s var(--sortie); }
@@ -603,9 +602,23 @@ html[data-sens="arriere"] main.glisse { animation-name: entree-arriere; }
 .incline { transform-style: preserve-3d; will-change: auto; }
 .incline > * { transform: translateZ(0); transition: transform .5s var(--sortie); }
 .incline:hover > .infos-b, .incline:hover > h3, .incline:hover > b, .incline:hover > .prix { transform: translateZ(26px); }
-.bande-armees { perspective: 1200px; }
-.bande-armees a.incline { transform: perspective(900px) rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg)); transition: transform .5s var(--sortie); }
-.bande-armees a.incline:hover { transition: transform .12s linear; }
+/* Tuiles « Choisis ta voie » : la couleur du métier monte du bas comme une lumière de gyrophare,
+   le liseré du haut s'épaissit, le sigle se soulève, la flèche arrive. Pas de remplissage plein. */
+.bande-armees a.tuile { position: relative; overflow: hidden; border-top: 0; padding: 26px 22px 24px; isolation: isolate; }
+.bande-armees a.tuile::before { content: ""; position: absolute; inset: 0; z-index: -1; transform: none; opacity: 0;
+  background: radial-gradient(130% 85% at 50% 125%, color-mix(in srgb, var(--c) 55%, transparent), transparent 68%); transition: opacity .45s var(--sortie); }
+.bande-armees a.tuile::after { content: ""; position: absolute; left: 0; right: 0; top: 0; height: 3px; background: var(--c); transform-origin: left; transform: scaleX(.18); transition: transform .55s var(--sortie), height .3s ease; }
+.bande-armees a.tuile b { display: inline-block; color: var(--c-txt); transition: transform .5s var(--sortie), letter-spacing .5s var(--sortie), text-shadow .5s ease; }
+.bande-armees a.tuile span { transition: color .3s ease; }
+.bande-armees a.tuile small { transition: color .3s ease, transform .5s var(--sortie); }
+.bande-armees a.tuile .fleche { position: absolute; right: 20px; bottom: 22px; color: var(--c-txt); opacity: 0; transform: translateX(-12px); transition: opacity .3s ease, transform .45s var(--sortie); }
+.bande-armees a.tuile:hover, .bande-armees a.tuile:focus-visible { background: var(--surface); }
+.bande-armees a.tuile:hover::before, .bande-armees a.tuile:focus-visible::before { opacity: 1; transform: none; }
+.bande-armees a.tuile:hover::after, .bande-armees a.tuile:focus-visible::after { transform: scaleX(1); height: 4px; }
+.bande-armees a.tuile:hover b, .bande-armees a.tuile:focus-visible b { color: var(--c-txt); transform: translateY(-4px); letter-spacing: .06em; text-shadow: 0 10px 30px color-mix(in srgb, var(--c) 70%, transparent); }
+.bande-armees a.tuile:hover span, .bande-armees a.tuile:focus-visible span { color: #fff; }
+.bande-armees a.tuile:hover small, .bande-armees a.tuile:focus-visible small { color: var(--texte-2); transform: translateY(-2px); }
+.bande-armees a.tuile:hover .fleche, .bande-armees a.tuile:focus-visible .fleche { opacity: 1; transform: none; }
 .rubrique.incline { transform: perspective(900px) rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg)); }
 .article-b.incline:hover { transform: perspective(900px) translateY(-5px) rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg)); }
 
@@ -620,6 +633,7 @@ html[data-sens="arriere"] main.glisse { animation-name: entree-arriere; }
   .bouton.plein, .article-b, .vip-carte, .incline, .rubrique li, .armee .sigle b { transition: none !important; transform: none !important; }
   .anim h2[data-reveal]:not(.vu) { clip-path: none; }
   .eclat { display: none; }
+  .bande-armees a.tuile b, .bande-armees a.tuile small, .fleche { transition: none !important; transform: none !important; }
   .logo-boite { animation: none; transform: none; }
   .incline > * { transform: none !important; }
   ::view-transition-old(root), ::view-transition-new(root) { animation: none !important; }
@@ -1167,7 +1181,7 @@ window.SITE = {
   }).join("");
   $("braquages").innerHTML = V.braquages.map(function (b) { return '<tr data-reveal><td>' + esc(b[0]) + '</td><td class="flic"><b>' + esc(b[1]) + "</b></td><td>" + esc(b[2]) + "</td><td>" + esc(b[3]) + "</td></tr>"; }).join("");
   $("pratique").innerHTML = V.pratique.map(function (r) { return "<div data-reveal><h3>" + esc(r[0]) + "</h3><p>" + esc(r[1]) + "</p></div>"; }).join("");
-  var tuile = function (m, i) { return '<a class="incline" data-reveal href="#metier-' + m.code.toLowerCase() + '" style="--i:' + (i % 4) + ";--c:" + m.couleur + ";--c-txt:" + eclaircir(m.couleur) + ";--c-ink:" + encre(m.couleur) + '"><b>' + esc(m.code) + "</b><span>" + esc(m.nom) + "</span><small>" + esc(m.ligne) + "</small></a>"; };
+  var tuile = function (m, i) { return '<a class="tuile" data-reveal href="#metier-' + m.code.toLowerCase() + '" style="--i:' + (i % 4) + ";--c:" + m.couleur + ";--c-txt:" + eclaircir(m.couleur) + '"><b>' + esc(m.code) + "</b><span>" + esc(m.nom) + "</span><small>" + esc(m.ligne) + '</small><em class="fleche" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 12h14M13 6l6 6-6 6"/></svg></em></a>'; };
   $("bande-metiers").innerHTML = M.slice(0, 8).map(tuile).join("");
   $("form-regles").addEventListener("submit", function (e) { e.preventDefault(); var q = $("q-regles").value.trim(); try { history.pushState(null, "", "#reglement"); } catch (er) {} route("reglement"); setTimeout(function () { $("cherche").value = q; cherche(); if (innerWidth <= 960) ouvrirSommaire(); else $("cherche").focus(); }, 30); });
   var morceau = M.map(function (m) { return '<span style="--c:' + eclaircir(m.couleur) + '"><b>' + esc(m.code) + "</b>" + esc(m.ligne) + "<i></i></span>"; }).join("");
@@ -1365,7 +1379,7 @@ window.SITE = {
   var fin = matchMedia("(hover: hover) and (pointer: fine)").matches, calme = matchMedia("(prefers-reduced-motion: reduce)").matches;
   if (fin) {
     document.addEventListener("pointermove", function (e) {
-      var c = e.target.closest && e.target.closest(".spot, .article, .faq > div, .roles > div, .bande-armees a");
+      var c = e.target.closest && e.target.closest(".spot, .article, .faq > div, .roles > div");
       if (!c) return;
       var r = c.getBoundingClientRect(), x = e.clientX - r.left, y = e.clientY - r.top;
       c.style.setProperty("--mx", x + "px"); c.style.setProperty("--my", y + "px");
