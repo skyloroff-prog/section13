@@ -631,6 +631,26 @@ html[data-sens="arriere"] main.glisse { animation-name: entree-arriere; }
 .rubrique.incline, .vip-carte.incline, .article-b.incline { transform: perspective(900px) rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg)); }
 .article-b.incline:hover { transform: perspective(900px) translateY(-6px) rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg)); }
 
+/* Tuiles « Choisis ta voie » : la couleur du métier monte du bas comme une lueur, le liseré du haut s'étire,
+   le sigle se soulève, la flèche arrive. Pas de remplissage plein. Nom complet sur une seule ligne. */
+.bande-armees a.tuile { position: relative; overflow: hidden; border-top: 0; padding: 26px 22px 24px; isolation: isolate; min-width: 0; }
+.bande-armees a.tuile::before { content: ""; position: absolute; inset: 0; z-index: -1; transform: none; opacity: 0;
+  background: radial-gradient(130% 85% at 50% 125%, color-mix(in srgb, var(--c) 55%, transparent), transparent 68%); transition: opacity .45s var(--sortie); }
+.bande-armees a.tuile::after { content: ""; position: absolute; left: 0; right: 0; top: 0; height: 3px; background: var(--c); transform-origin: left; transform: scaleX(.18); transition: transform .55s var(--sortie), height .3s ease; }
+.bande-armees a.tuile b { display: inline-block; color: var(--c-txt); transition: transform .5s var(--sortie), letter-spacing .5s var(--sortie), text-shadow .5s ease; }
+.bande-armees a.tuile span { white-space: nowrap; font-size: clamp(12px, 1.05vw, 15px); transition: color .3s ease; }
+.bande-armees a.tuile small { white-space: nowrap; transition: color .3s ease, transform .5s var(--sortie); }
+.bande-armees a.tuile .fleche { position: absolute; right: 20px; bottom: 22px; color: var(--c-txt); opacity: 0; transform: translateX(-12px); transition: opacity .3s ease, transform .45s var(--sortie); }
+.bande-armees a.tuile:hover, .bande-armees a.tuile:focus-visible { background: var(--surface); }
+.bande-armees a.tuile:hover::before, .bande-armees a.tuile:focus-visible::before { opacity: 1; transform: none; }
+.bande-armees a.tuile:hover::after, .bande-armees a.tuile:focus-visible::after { transform: scaleX(1); height: 4px; }
+.bande-armees a.tuile:hover b, .bande-armees a.tuile:focus-visible b { color: var(--c-txt); transform: translateY(-4px); letter-spacing: .06em; text-shadow: 0 10px 30px color-mix(in srgb, var(--c) 70%, transparent); }
+.bande-armees a.tuile:hover span, .bande-armees a.tuile:focus-visible span { color: #fff; }
+.bande-armees a.tuile:hover small, .bande-armees a.tuile:focus-visible small { color: var(--texte-2); transform: translateY(-2px); }
+.bande-armees a.tuile:hover .fleche, .bande-armees a.tuile:focus-visible .fleche { opacity: 1; transform: none; }
+@media (max-width: 1080px) { .bande-armees a.tuile span { font-size: 14px; } }
+@media (max-width: 640px) { .bande-armees { grid-template-columns: 1fr !important; } .bande-armees a.tuile span { font-size: 14px; } .bande-armees a.tuile { padding: 20px 18px; } }
+
 /* ---------- Habillage global ---------- */
 /* Grain très léger sur tout le site : la page a une matière, pas un noir plat */
 body::after { content: ""; position: fixed; inset: 0; z-index: 80; pointer-events: none; opacity: .055; mix-blend-mode: overlay;
