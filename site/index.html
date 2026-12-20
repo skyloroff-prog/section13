@@ -651,6 +651,18 @@ html[data-sens="arriere"] main.glisse { animation-name: entree-arriere; }
 @media (max-width: 1080px) { .bande-armees a.tuile span { font-size: 14px; } }
 @media (max-width: 640px) { .bande-armees { grid-template-columns: 1fr !important; } .bande-armees a.tuile span { font-size: 14px; } .bande-armees a.tuile { padding: 20px 18px; } }
 
+/* ---------- Boutique : véhicules et armes uniques ---------- */
+.desc-rayon { max-width: 68ch; margin: -8px 0 28px; color: var(--texte-2); }
+.desc-rayon b, .etapes-uniques b { color: var(--texte); }
+#b-uniques .vips { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+#b-uniques .vip-carte .prix { font-size: clamp(24px, 2.4vw, 32px); }
+.etapes-uniques { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 1px; background: var(--ligne); border: 1px solid var(--ligne); }
+.etapes-uniques li { background: var(--fond); padding: 22px 20px; }
+.etapes-uniques li > b { display: block; font-family: "Rajdhani", sans-serif; font-size: 30px; line-height: 1; color: var(--jaune); margin-bottom: 10px; }
+.etapes-uniques p { margin: 0; color: var(--texte-2); font-size: 14.5px; line-height: 1.55; }
+@media (max-width: 960px) { .etapes-uniques { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 640px) { #b-uniques .vips, .etapes-uniques { grid-template-columns: 1fr; } }
+
 /* ---------- Habillage global ---------- */
 /* Grain très léger sur tout le site : la page a une matière, pas un noir plat */
 body::after { content: ""; position: fixed; inset: 0; z-index: 80; pointer-events: none; opacity: .055; mix-blend-mode: overlay;
@@ -1177,6 +1189,21 @@ window.SITE = {
       attend: ["Sens du commerce", "Présence régulière"] }
   ],
 
+  // Boutique : véhicules et armes uniques (même texte que le message 💰・boutique du Discord). Prix sur devis, pas en coins.
+  uniques: {
+    intro: "Tu veux un véhicule ou une arme que personne d'autre n'a ? Deux formules au choix, prix donné par le staff.",
+    formules: [
+      { nom: "Sur mesure", texte: "**Elite Studio** le crée de A à Z, rien que pour toi, selon tes envies.", points: ["Véhicule ou arme", "Style, couleurs et détails à ton choix", "Image de référence bienvenue"] },
+      { nom: "Ton propre véhicule", texte: "Tu as déjà repéré un véhicule qui te plaît ? Envoie-le nous. S'il est payant, c'est nous qui l'achetons : son prix est **compris dans le tarif** que te donne le staff.", points: ["Véhicules seulement", "Envoie le lien ou le nom du modèle", "Achat du modèle compris dans le prix"] }
+    ],
+    etapes: [
+      "Ouvre un ticket dans la catégorie **Boutique** sur le Discord.",
+      "Choisis ta formule : sur mesure ou ton propre véhicule.",
+      "**Sur mesure** : décris le style (sportive, SUV, 4x4, moto…), les couleurs, les détails, avec une image de référence si tu en as une. **Ton propre véhicule** : envoie le lien ou le nom du modèle.",
+      "Le staff valide ta demande et te donne le prix final, puis ton véhicule est préparé et ajouté en jeu."
+    ]
+  },
+
   // Questions fréquentes. « art. 7.7 » devient un lien vers l'article.
   faq: [
     { q: "Le serveur est ouvert ?", r: "Next States est en préparation. L'ouverture sera annoncée sur le Discord." },
@@ -1317,6 +1344,10 @@ window.SITE = {
         return '<article class="article-b spot incline" data-reveal style="--i:' + (i % 4) + ";--c:" + ((RARETE[String(it.rarete || "").toUpperCase()] || [0, "#d9aa45"])[1]) + '"><div class="visuel">' + visuel(it.image, it.nom) + '</div><div class="infos-b"><div>' + (it.categorie ? '<span class="cat">' + esc(it.categorie) + "</span>" : "") + rare(it.rarete) + "<h3>" + esc(it.nom) + '</h3></div><span class="prix">' + nombre(it.prix) + "</span></div></article>";
       }).join("") + "</div>");
     });
+    var U = S.uniques;
+    if (U) rayon("uniques", "Véhicules et armes uniques", '<p class="desc-rayon">' + gras(U.intro) + '</p><div class="vips">' + U.formules.map(function (f, i) {
+      return '<article class="vip-carte spot incline" data-reveal style="--i:' + i + ';--c:#d9aa45;--c-txt:#f0c867"><h3>' + esc(f.nom) + '</h3><div class="prix">Sur devis</div><p class="desc">' + gras(f.texte) + '</p><ul class="carres">' + carres(f.points) + "</ul></article>";
+    }).join("") + '</div><div class="bloc-tete" style="margin-top:40px"><h3 class="etiquette">Comment ça marche</h3></div><ol class="etapes-uniques">' + U.etapes.map(function (e, i) { return '<li data-reveal style="--i:' + i + '"><b>' + (i + 1) + "</b><p>" + gras(e) + "</p></li>"; }).join("") + "</ol>");
     if (B.articles && B.articles.length) rayon("articles", "Articles", '<div class="grille-articles petite">' + B.articles.map(function (it, i) {
       return '<article class="article-b sans-visuel" data-reveal style="--i:' + (i % 4) + '"><div class="infos-b"><div>' + rare(it.rarete) + "<h3>" + esc(it.nom) + '</h3></div><span class="prix">' + nombre(it.prix) + "</span></div></article>";
     }).join("") + "</div>");
