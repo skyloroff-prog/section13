@@ -11,8 +11,6 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Rajdhani:wght@600;700&display=swap">
 <style>
-/* Site Next States : une page, sept vues choisies par l'ancre de l'adresse.
-   Thème sombre noir et or du logo NS, titres Rajdhani, texte Inter. Le règlement garde son sommaire fixe à gauche. */
 :root {
   color-scheme: dark;
   --fond: #0b0b0a;
@@ -56,8 +54,6 @@ img { max-width: 100%; }
 .bouton.plein:hover { background: var(--jaune-clair); }
 .bouton.creux { border-color: rgba(255, 255, 255, .22); color: var(--texte); background: transparent; }
 .bouton.creux:hover { border-color: var(--jaune); color: var(--jaune); }
-
-/* ---------- Barre de navigation ---------- */
 .nav { position: sticky; top: env(safe-area-inset-top, 0px); z-index: 50; background: rgba(9, 9, 8, .94); backdrop-filter: blur(8px); border-bottom: 1px solid var(--ligne); }
 .nav::before { content: ""; position: absolute; left: 0; right: 0; top: 0; height: 3px; background: var(--or); }
 .nav .cadre { height: var(--nav); display: flex; align-items: center; gap: 28px; max-width: none; }
@@ -70,13 +66,10 @@ img { max-width: 100%; }
 .liens a.actif { color: var(--jaune); border-bottom-color: var(--jaune); }
 .nav .bouton { padding: 10px 16px; font-size: 13px; }
 .menu-btn { display: none; background: var(--surface); color: var(--texte); border: 1px solid var(--ligne); font: 700 13px var(--corps); letter-spacing: .08em; text-transform: uppercase; padding: 10px 14px; cursor: pointer; }
-
 .etat { background: var(--surface); border-bottom: 1px solid var(--ligne); }
 .etat .cadre { max-width: none; display: flex; align-items: center; gap: 12px; padding-block: 10px; font-size: 14px; color: var(--texte-2); }
 .etat i { width: 9px; height: 9px; flex: none; background: var(--alerte); box-shadow: 0 0 0 4px rgba(255, 59, 48, .18); }
 .etat b { color: #fff; }
-
-/* ---------- Accueil ---------- */
 .hero { position: relative; overflow: hidden; background: radial-gradient(55% 75% at 78% 45%, rgba(217, 170, 69, .17), transparent 70%), linear-gradient(180deg, #100f0c, var(--fond)); }
 .hero::before { content: ""; position: absolute; inset: 0; background: repeating-linear-gradient(90deg, rgba(255, 255, 255, .022) 0 1px, transparent 1px 7px); pointer-events: none; }
 .hero::after { content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 4px; background: var(--or); transform-origin: left; animation: trait 1.2s .5s var(--sortie) both; }
@@ -86,7 +79,6 @@ img { max-width: 100%; }
 .logo-boite { position: relative; max-width: 560px; margin: 0 auto; }
 .logo-boite img { display: block; width: 100%; height: auto; filter: drop-shadow(0 24px 60px rgba(217, 170, 69, .2)); animation: devoile 1.3s .15s var(--sortie) both; }
 @keyframes devoile { from { clip-path: inset(0 100% 0 0); transform: translateX(-18px); filter: drop-shadow(0 0 0 transparent) brightness(1.6); } }
-/* Reflet doré qui passe sur les lettres seulement : le logo sert de masque */
 .eclat { position: absolute; inset: 0; pointer-events: none; -webkit-mask: var(--logo) center / contain no-repeat; mask: var(--logo) center / contain no-repeat;
   background: linear-gradient(105deg, transparent 38%, rgba(255, 244, 214, .95) 50%, transparent 62%) no-repeat; background-size: 260% 100%; background-position: 130% 0; mix-blend-mode: screen; animation: eclat 1.5s 1.1s ease-in-out both; }
 .hero-logo.brille .eclat { animation: eclat 1.1s ease-in-out both; }
@@ -104,44 +96,36 @@ img { max-width: 100%; }
 .connexion button { background: var(--surface-2); color: var(--texte); border: 0; border-left: 1px solid var(--ligne); font: 700 13px var(--corps); letter-spacing: .08em; text-transform: uppercase; padding: 0 16px; cursor: pointer; }
 .connexion button:hover { color: var(--jaune); }
 .connexion-note { font-size: 13.5px; color: var(--doux); margin-top: 8px; }
-
 .bloc { padding-block: 96px 0; }
 .bloc-tete { display: flex; align-items: flex-end; justify-content: space-between; gap: 16px 32px; flex-wrap: wrap; margin-bottom: 28px; }
 .bloc-tete h2 { font-size: clamp(36px, 4.6vw, 60px); margin: 6px 0 0; }
 .bloc-tete a { display: inline-block; padding: 8px 0; font-size: 14px; font-weight: 700; color: var(--jaune); text-decoration: none; letter-spacing: .04em; }
 .bloc-tete a:hover { text-decoration: underline; text-underline-offset: 4px; }
-
 .etapes { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); border-top: 1px solid var(--ligne); }
 .etapes div { padding: 22px 24px 0 0; }
 .etapes b { font-family: var(--titre); font-weight: 700; font-size: 46px; color: var(--jaune); line-height: 1; }
 .etapes h3 { font-size: 18px; margin: 10px 0 6px; }
 .etapes p { margin: 0; color: var(--texte-2); font-size: 15px; }
-
 .bande-armees { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 1px; background: var(--ligne); border: 1px solid var(--ligne); }
 .bande-armees a { background: var(--fond); padding: 22px 20px 24px; text-decoration: none; border-top: 4px solid var(--c); min-width: 0; }
 .bande-armees a:hover { background: var(--surface); }
 .bande-armees b { font-family: var(--titre); font-weight: 700; font-size: 40px; line-height: 1; color: var(--c-txt); }
 .bande-armees span { display: block; font-size: 15px; font-weight: 700; margin-top: 8px; }
 .bande-armees small { display: block; font-size: 13px; color: var(--doux); }
-
 .jeu { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 56px; }
 .jeu div { padding: 20px 0; border-top: 1px solid var(--ligne); }
 .jeu h3 { font-size: 19px; margin: 0 0 6px; display: flex; align-items: center; gap: 12px; }
 .jeu h3::before { content: ""; width: 9px; height: 9px; background: var(--jaune); flex: none; }
 .jeu p { margin: 0; color: var(--texte-2); max-width: 54ch; }
-
 .appel-regles { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 32px 56px; align-items: center; background: var(--surface); border-top: 3px solid var(--jaune); padding: 40px; }
 .appel-regles h2 { font-size: clamp(34px, 4vw, 54px); margin: 0 0 10px; }
 .appel-regles p { margin: 0; color: var(--texte-2); }
 .appel-regles form { display: flex; }
 .appel-regles input { flex: 1; min-width: 0; background: var(--fond); color: var(--texte); border: 1px solid var(--ligne); border-right: 0; padding: 14px; font: 500 15px var(--corps); border-radius: 0; }
 .appel-regles input:focus { outline: none; border-color: var(--jaune); }
-
-/* ---------- Pages simples (armées, VIP, staff) ---------- */
 .page-tete { padding-block: 72px 40px; border-bottom: 1px solid var(--ligne); }
 .page-tete h1 { font-size: clamp(52px, 8vw, 110px); margin: 8px 0 18px; }
 .page-tete p { margin: 0; color: var(--texte-2); font-size: 17px; max-width: 64ch; }
-
 .armee { display: grid; grid-template-columns: 300px minmax(0, 1fr); border-bottom: 1px solid var(--ligne); }
 .armee .sigle { background: var(--c); color: var(--c-ink); padding: 32px 28px; display: flex; flex-direction: column; justify-content: space-between; gap: 24px; min-height: 260px; }
 .armee .sigle b { font-family: var(--titre); font-weight: 700; font-size: clamp(72px, 9vw, 120px); line-height: .82; }
@@ -154,14 +138,12 @@ img { max-width: 100%; }
 ul.carres { list-style: none; padding: 0; margin: 0; display: grid; gap: 6px; }
 ul.carres li { position: relative; padding-left: 20px; color: var(--texte-2); font-size: 15px; }
 ul.carres li::before { content: ""; position: absolute; left: 2px; top: .6em; width: 7px; height: 7px; background: var(--c, var(--jaune)); }
-
 .tableau { overflow-x: auto; border: 1px solid var(--ligne); }
 table { width: 100%; border-collapse: collapse; font-size: 15px; }
 th { text-align: left; font-size: 12px; font-weight: 700; letter-spacing: .14em; text-transform: uppercase; color: var(--doux); padding: 12px 16px; border-bottom: 1px solid var(--ligne); background: var(--fond-2); }
 td { padding: 12px 16px; border-bottom: 1px solid var(--ligne); color: var(--texte-2); vertical-align: top; }
 tr:last-child td { border-bottom: 0; }
 td:first-child { color: var(--texte); font-weight: 600; }
-/* ---------- Boutique ---------- */
 .sous-nav { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 26px; }
 .sous-nav a { font-size: 13px; font-weight: 800; letter-spacing: .08em; text-transform: uppercase; text-decoration: none; padding: 10px 14px; border: 1px solid var(--ligne); color: var(--texte-2); }
 .sous-nav a:hover { border-color: var(--jaune); color: var(--jaune); }
@@ -201,9 +183,7 @@ td:first-child { color: var(--texte); font-weight: 600; }
 .pack .bonus { position: absolute; top: 14px; right: 14px; font-size: 12px; font-weight: 800; letter-spacing: .08em; background: var(--jaune); color: var(--encre); padding: 3px 8px; }
 .acheter { margin-top: 22px; display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 16px 32px; align-items: center; background: var(--fond-2); border: 1px solid var(--ligne); padding: 22px 24px; }
 .acheter p { margin: 0; color: var(--texte-2); }
-/* ---------- Grades staff ---------- */
 .grades { border-top: 1px solid var(--ligne); }
-/* Staff lu sur Discord : un bloc par rôle, membres avec leur photo */
 .grade-d { padding: 22px 0 24px; border-bottom: 1px solid var(--ligne); }
 .grade-tete { display: flex; align-items: center; gap: 14px; margin-bottom: 14px; }
 .grade-tete i { width: 14px; height: 14px; background: var(--c); flex: none; }
@@ -223,7 +203,6 @@ td:first-child { color: var(--texte); font-weight: 600; }
 .pouvoirs { display: flex; flex-wrap: wrap; gap: 6px; }
 .pouvoirs span { font-size: 12.5px; font-weight: 700; padding: 4px 9px; border: 1px solid var(--ligne); color: var(--texte-2); }
 .pouvoirs em { font-style: normal; font-size: 14px; color: var(--discret); }
-/* ---------- Statut du serveur ---------- */
 .statut { display: inline-flex; align-items: center; gap: 10px; margin-bottom: 18px; padding: 8px 14px; background: rgba(9, 9, 8, .8); border: 1px solid var(--ligne); font-size: 14px; font-weight: 700; }
 .statut i { width: 9px; height: 9px; background: var(--discret); }
 .statut.ouvert i { background: #30a46c; animation: pulse 2.4s ease-in-out infinite; }
@@ -234,13 +213,11 @@ td:first-child { color: var(--texte); font-weight: 600; }
 @media (max-width: 1080px) { .vips { grid-template-columns: 1fr; max-width: 560px; } .packs { grid-template-columns: repeat(2, minmax(0, 1fr)); } .compteur-nav { display: none !important; } }
 @media (max-width: 760px) { .grade { grid-template-columns: 22px minmax(0, 1fr) auto; } .grade .pouvoirs { grid-column: 2 / -1; } .acheter { grid-template-columns: 1fr; } }
 @media (max-width: 480px) { .packs { grid-template-columns: 1fr 1fr; gap: 10px; } .pack { padding: 14px; } }
-
 .vip th.palier { font-family: var(--titre); font-weight: 700; font-size: 26px; letter-spacing: .02em; text-align: center; color: var(--p); border-top: 4px solid var(--p); }
 .vip td.val { text-align: center; font-weight: 700; color: #fff; font-variant-numeric: tabular-nums; white-space: nowrap; }
 .vip td.val.non { color: var(--discret); font-weight: 700; }
 .vip .coche { display: inline-block; width: 12px; height: 12px; background: var(--jaune); }
 .note { color: var(--doux); font-size: 14px; margin: 14px 0 0; }
-
 .roles { border-top: 1px solid var(--ligne); }
 .roles div { display: grid; grid-template-columns: 300px minmax(0, 1fr); gap: 6px 32px; padding: 20px 0; border-bottom: 1px solid var(--ligne); }
 .roles h3 { font-size: 20px; margin: 0; }
@@ -252,8 +229,6 @@ td:first-child { color: var(--texte); font-weight: 600; }
 .candidature { background: var(--surface); border-top: 3px solid var(--jaune); padding: 36px 40px; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 24px 48px; }
 .candidature h2 { font-size: clamp(34px, 4vw, 52px); margin: 0 0 12px; }
 .candidature p { color: var(--texte-2); margin: 0 0 20px; }
-
-/* ---------- Règlement ---------- */
 .vue-reglement { display: grid; grid-template-columns: var(--gauche) minmax(0, 1fr); }
 .cote { position: sticky; top: calc(var(--nav) + env(safe-area-inset-top, 0px)); height: calc(100vh - var(--nav) - env(safe-area-inset-top, 0px)); background: var(--fond-2); border-right: 1px solid var(--ligne); display: flex; flex-direction: column; padding-top: 20px; }
 .recherche { margin: 0 20px 14px; position: relative; }
@@ -320,8 +295,6 @@ mark { background: var(--jaune); color: var(--encre); padding: 0 2px; }
 .aucun { padding: 48px 0; color: var(--texte-2); font-size: 17px; }
 .aucun b { color: var(--jaune); }
 .barre-regles { display: none; }
-
-/* ---------- Pied de page ---------- */
 .pied { border-top: 1px solid var(--ligne); margin-top: 110px; background: var(--fond-2); }
 .pied .cadre { padding-block: 40px calc(40px + env(safe-area-inset-bottom, 0px)); display: grid; grid-template-columns: minmax(0, 1.2fr) repeat(2, minmax(0, 1fr)); gap: 28px 48px; }
 .pied .marque { margin: 0 0 12px; }
@@ -332,15 +305,12 @@ mark { background: var(--jaune); color: var(--encre); padding: 0 2px; }
 .pied ul a { display: inline-block; padding: 7px 0; color: var(--texte-2); text-decoration: none; font-size: 15px; }
 .pied ul a:hover { color: var(--jaune); }
 .vue-reglement + .pied, .vue-reglement ~ .pied { margin-top: 0; }
-
-/* FAQ */
 .faq { border-top: 1px solid var(--ligne); }
 .faq div { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: 6px 40px; padding: 22px 0; border-bottom: 1px solid var(--ligne); }
 .faq h3 { font-size: 19px; margin: 0; line-height: 1.35; }
 .faq p { margin: 0; color: var(--texte-2); max-width: 62ch; }
 a.renvoi { color: var(--jaune); font-weight: 700; text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 3px; white-space: nowrap; }
 a.renvoi:hover { color: var(--jaune-clair); }
-/* Ce qui change */
 .changes { margin-top: 32px; border: 1px solid var(--ligne); background: var(--fond-2); padding: 22px 24px 18px; }
 .changes h2 { font-size: 30px; margin: 0 0 4px; }
 .changes > p { margin: 0 0 14px; color: var(--doux); font-size: 14.5px; }
@@ -348,19 +318,15 @@ a.renvoi:hover { color: var(--jaune-clair); }
 .changes li { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 16px; align-items: baseline; padding: 9px 0; border-top: 1px solid var(--ligne); color: var(--texte-2); font-size: 15px; }
 .changes li a { font-family: var(--titre); font-size: 20px; color: var(--jaune); text-decoration: none; padding: 2px 0; font-variant-numeric: tabular-nums; }
 .changes li a:hover { color: var(--jaune-clair); text-decoration: underline; }
-/* Copier le texte d'un article */
 .article h4 { display: flex; align-items: baseline; gap: 12px; flex-wrap: wrap; }
 .copier-texte { margin-left: auto; background: none; border: 1px solid var(--ligne); color: var(--doux); font: 600 12px var(--corps); letter-spacing: .04em; padding: 5px 9px; cursor: pointer; opacity: 0; transition: opacity .15s, color .15s, border-color .15s; }
 .article:hover .copier-texte, .copier-texte:focus-visible { opacity: 1; }
 .copier-texte:hover { color: var(--jaune); border-color: var(--jaune); }
 @media (hover: none) { .copier-texte { opacity: 1; } }
-/* Retour en haut */
 .haut-page { position: fixed; right: calc(20px + env(safe-area-inset-right, 0px)); bottom: calc(20px + env(safe-area-inset-bottom, 0px)); z-index: 40; width: 48px; height: 48px; background: var(--surface-2); color: var(--texte); border: 1px solid var(--ligne); border-top: 2px solid var(--jaune); cursor: pointer; display: grid; place-items: center; }
 .haut-page:hover { color: var(--jaune); }
 .haut-page svg { width: 20px; height: 20px; }
 @media (max-width: 960px) { .faq div { grid-template-columns: 1fr; } }
-
-/* ---------- Guide ---------- */
 .touches { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1px; background: var(--ligne); border: 1px solid var(--ligne); }
 .touche { background: var(--fond); padding: 20px 20px 22px; display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 4px 16px; align-items: start; }
 .touche .k { grid-row: span 2; display: flex; gap: 4px; flex-wrap: wrap; max-width: 110px; }
@@ -388,8 +354,6 @@ kbd.cle { transition: transform .12s ease, border-bottom-width .12s ease; }
 .parcours b { position: relative; display: grid; place-items: center; width: 48px; height: 48px; background: var(--fond); border: 2px solid var(--jaune); font-family: var(--titre); font-weight: 700; font-size: 24px; color: var(--jaune); }
 .parcours h3 { margin: 14px 0 6px; font-size: 18px; }
 .parcours p { margin: 0; color: var(--texte-2); font-size: 15px; }
-
-/* ---------- Accueil : bandeau, aperçu du guide, appel final ---------- */
 .defile { overflow: hidden; border-block: 1px solid var(--ligne); background: var(--fond-2); margin-top: 72px; }
 .defile .piste { display: flex; width: max-content; animation: defile 48s linear infinite; }
 .defile:hover .piste { animation-play-state: paused; }
@@ -408,9 +372,6 @@ kbd.cle { transition: transform .12s ease, border-bottom-width .12s ease; }
 .appel-final .bouton.noir:hover { background: #000; color: var(--jaune-clair); }
 .appel-final .chevrons { position: absolute; right: -40px; top: 50%; width: 360px; height: 360px; transform: translateY(-50%); opacity: .12; pointer-events: none; }
 .vue-accueil-pied .pied { margin-top: 0; }
-
-/* ---------- Animations ---------- */
-/* Chargement de l'accueil : la bannière se pose, le titre monte ligne par ligne. */
 @keyframes pose { from { transform: scale(1.08); filter: brightness(.6); } to { transform: none; filter: none; } }
 .accroche .ligne { display: block; overflow: hidden; padding-bottom: .04em; }
 .accroche .ligne > * { display: inline-block; animation: monte .9s cubic-bezier(.2, .8, .2, 1) both; }
@@ -418,29 +379,23 @@ kbd.cle { transition: transform .12s ease, border-bottom-width .12s ease; }
 .accroche h1 + div { animation: apparait .8s .35s cubic-bezier(.2, .8, .2, 1) both; }
 @keyframes monte { from { transform: translateY(105%); } to { transform: none; } }
 @keyframes apparait { from { opacity: 0; transform: translateY(16px); } to { opacity: 1; transform: none; } }
-/* Apparition au défilement (seulement si le script tourne : la page reste lisible sans lui). */
 .anim [data-reveal]:not(.vu) { opacity: 0; transform: translateY(26px); }
 .anim [data-reveal] { transition: opacity .7s cubic-bezier(.2, .8, .2, 1), transform .7s cubic-bezier(.2, .8, .2, 1); transition-delay: calc(var(--i, 0) * 70ms); }
-/* Changement de page : l'ancienne s'efface vite, la nouvelle glisse un peu plus lentement. */
 ::view-transition-old(root) { animation: 140ms ease-in both sortie; }
 ::view-transition-new(root) { animation: 320ms cubic-bezier(.2, .8, .2, 1) both entree; }
 @keyframes sortie { to { opacity: 0; } }
 @keyframes entree { from { opacity: 0; transform: translateY(14px); } }
-/* Soulignement du menu qui glisse vers la page active. */
 .liens { position: relative; }
 .liens .curseur { position: absolute; bottom: 0; left: 0; height: 3px; background: var(--jaune); width: 0; transition: transform .35s cubic-bezier(.2, .8, .2, 1), width .35s cubic-bezier(.2, .8, .2, 1); pointer-events: none; }
 .liens a.actif { border-bottom-color: transparent; }
-/* Tuiles d'armée : la couleur de l'armée remplit la tuile au survol. */
 .bande-armees a { position: relative; overflow: hidden; }
 .bande-armees a::before { content: ""; position: absolute; inset: 0; background: var(--c); transform: scaleY(0); transform-origin: top; transition: transform .35s cubic-bezier(.2, .8, .2, 1); }
 .bande-armees a > * { position: relative; transition: color .2s ease; }
 .bande-armees a:hover::before, .bande-armees a:focus-visible::before { transform: scaleY(1); }
 .bande-armees a:hover b, .bande-armees a:hover span, .bande-armees a:hover small, .bande-armees a:focus-visible b, .bande-armees a:focus-visible span, .bande-armees a:focus-visible small { color: var(--c-ink); }
-/* Boutons : léger enfoncement au clic. */
 .bouton:active, .connexion button:active, .copier-texte:active { transform: translateY(1px) scale(.98); }
 .bouton.plein svg { transition: transform .2s ease; }
 .bouton.plein:hover svg { transform: translateX(4px); }
-
 @media (max-width: 1080px) { .touches { grid-template-columns: repeat(2, minmax(0, 1fr)); } .apercu-touches { grid-template-columns: repeat(2, minmax(0, 1fr)); } .liens .curseur { display: none; } .liens a.actif { border-bottom-color: var(--ligne); } }
 @media (max-width: 960px) { .appel-final .cadre { grid-template-columns: 1fr; } .parcours { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 28px 0; } .parcours::before { display: none; } .commandes div { grid-template-columns: 1fr; } }
 @media (max-width: 640px) { .touches { grid-template-columns: 1fr; } .defile span { font-size: 21px; padding: 12px 20px; } .appel-final .cadre { padding-block: 48px; } }
@@ -449,11 +404,8 @@ kbd.cle { transition: transform .12s ease, border-bottom-width .12s ease; }
   .anim [data-reveal]:not(.vu) { opacity: 1; transform: none; }
   ::view-transition-old(root), ::view-transition-new(root) { animation: none !important; }
 }
-
 .toast { position: fixed; left: 50%; bottom: calc(24px + env(safe-area-inset-bottom, 0px)); transform: translate(-50%, 20px); background: var(--jaune); color: var(--encre); font-weight: 700; font-size: 14px; padding: 10px 16px; opacity: 0; pointer-events: none; transition: opacity .2s, transform .2s; z-index: 70; }
 .toast.vu { opacity: 1; transform: translate(-50%, 0); }
-
-/* ---------- Tablette et téléphone ---------- */
 @media (max-width: 1080px) {
   .liens { display: none; position: absolute; top: 100%; left: 0; right: 0; flex-direction: column; gap: 0; background: var(--fond-2); border-bottom: 1px solid var(--ligne); padding: 6px max(24px, env(safe-area-inset-right, 0px)) 14px max(24px, env(safe-area-inset-left, 0px)); }
   .liens.ouvert { display: flex; }
@@ -495,8 +447,6 @@ kbd.cle { transition: transform .12s ease, border-bottom-width .12s ease; }
   .entete { padding-top: 36px; }
 }
 @media (prefers-reduced-motion: reduce) { *, *::before, *::after { transition: none !important; } }
-
-/* ---------- Next States : finitions ---------- */
 .titre { letter-spacing: .02em; }
 ::selection { background: var(--jaune); color: var(--encre); }
 html { scrollbar-color: #3a3326 var(--fond-2); }
@@ -512,8 +462,6 @@ html { scrollbar-color: #3a3326 var(--fond-2); }
 .bloc-tete a::after { content: ""; position: absolute; left: 0; right: 0; bottom: 4px; height: 1px; background: currentColor; transform: scaleX(0); transform-origin: right; transition: transform .35s var(--sortie); }
 .bloc-tete a:hover { text-decoration: none; }
 .bloc-tete a:hover::after { transform: scaleX(1); transform-origin: left; }
-
-/* Aperçu de la ville sur l'accueil */
 .apercu-ville { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 1px; background: var(--ligne); border: 1px solid var(--ligne); }
 .rubrique { position: relative; background: var(--fond); padding: 26px 24px 24px; text-decoration: none; display: flex; flex-direction: column; gap: 14px; overflow: hidden; }
 .rubrique h3 { margin: 0; font-family: var(--titre); font-weight: 700; text-transform: uppercase; font-size: 28px; line-height: 1; transition: color .25s ease; }
@@ -525,14 +473,10 @@ html { scrollbar-color: #3a3326 var(--fond-2); }
 .voir { display: inline-flex; align-items: center; gap: 8px; font-size: 13px; font-weight: 800; letter-spacing: .08em; text-transform: uppercase; color: var(--jaune); }
 .voir svg { transition: transform .3s var(--sortie); }
 .rubrique:hover .voir svg { transform: translateX(5px); }
-
-/* Projecteur doré qui suit le curseur (position donnée par le script) */
 .spot, .article, .faq > div, .roles > div { position: relative; }
 .spot::after, .article::after, .faq > div::after, .roles > div::after { content: ""; position: absolute; inset: 0; pointer-events: none; opacity: 0; transition: opacity .35s ease;
   background: radial-gradient(260px circle at var(--mx, 50%) var(--my, 50%), rgba(217, 170, 69, .13), transparent 70%); }
 .spot:hover::after, .article:hover::after, .faq > div:hover::after, .roles > div:hover::after { opacity: 1; }
-
-/* Cartes de la boutique : elles se soulèvent, l'image avance, le liseré doré se trace */
 .article-b, .vip-carte { transition: transform .45s var(--sortie), box-shadow .45s var(--sortie); }
 .article-b:hover { transform: translateY(-5px); box-shadow: 0 18px 40px -18px rgba(0, 0, 0, .9), 0 0 0 1px rgba(217, 170, 69, .25); }
 .incline { transform: perspective(900px) rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg)); transition: transform .5s var(--sortie), box-shadow .45s var(--sortie); }
@@ -545,8 +489,6 @@ html { scrollbar-color: #3a3326 var(--fond-2); }
 .cat { display: inline-block; font-size: 11px; font-weight: 700; letter-spacing: .1em; text-transform: uppercase; color: var(--doux); margin-bottom: 4px; margin-right: 8px; }
 .article-b .infos-b p { margin: 4px 0 0; color: var(--doux); font-size: 13.5px; }
 .article-b.sans-visuel { border-top: 1px solid var(--ligne); }
-
-/* Métiers : le sigle glisse et la couleur du métier s'intensifie */
 .armee .sigle { position: relative; overflow: hidden; transition: filter .4s ease; }
 .armee .sigle b { font-size: clamp(48px, 5.4vw, 84px); white-space: nowrap; transition: transform .5s var(--sortie), letter-spacing .5s var(--sortie); }
 .armee .sigle::before { content: ""; position: absolute; inset: 0; background: linear-gradient(115deg, transparent 30%, rgba(255, 255, 255, .18) 50%, transparent 70%); transform: translateX(-100%); transition: transform .8s var(--sortie); }
@@ -555,25 +497,17 @@ html { scrollbar-color: #3a3326 var(--fond-2); }
 .armee .infos h2 { transition: color .3s ease; }
 .armee:hover .infos h2 { color: var(--c-txt, #fff); }
 .bande-armees b { font-size: 34px; }
-
-/* Règlement : le numéro avance, les lignes du ville/FAQ s'éclairent */
 .article .num { transition: transform .3s var(--sortie), color .2s ease; }
 .article:hover .num { transform: translateX(4px); }
 .jeu h3::before { transition: transform .35s var(--sortie); }
 .jeu > div:hover h3::before { transform: rotate(45deg) scale(1.2); }
 .faq h3, .roles h3 { transition: color .25s ease; }
 .faq > div:hover h3, .roles > div:hover h3 { color: var(--jaune); }
-
-/* Tableau des braquages */
 .braquages td.flic b { display: inline-grid; place-items: center; min-width: 34px; height: 34px; padding: 0 8px; background: rgba(217, 170, 69, .12); color: var(--jaune); font-family: var(--titre); font-size: 22px; }
 .braquages tr { transition: background-color .2s ease; }
 .braquages tbody tr:hover { background: rgba(217, 170, 69, .05); }
-
-/* Titres de section : ils se dévoilent par le bas quand ils arrivent à l'écran */
 .anim h2[data-reveal]:not(.vu) { opacity: 1; transform: none; clip-path: inset(0 0 100% 0); }
 .anim h2[data-reveal] { clip-path: inset(0 0 0 0); transition: clip-path .8s var(--sortie); }
-
-/* Glissement entre les pages : l'ancienne part, la nouvelle arrive du côté où l'on va (menu = ordre des pages) */
 .nav { view-transition-name: barre; }
 .etat { view-transition-name: etat; }
 ::view-transition-group(root) { animation-duration: 520ms; }
@@ -587,10 +521,6 @@ html[data-sens="arriere"]::view-transition-new(root) { animation-name: entree-ar
 @keyframes entree-arriere { from { opacity: 0; transform: perspective(1400px) translateX(-90px) rotateY(9deg); filter: blur(6px); } }
 main.glisse { animation: entree-avant 520ms var(--sortie) both; }
 html[data-sens="arriere"] main.glisse { animation-name: entree-arriere; }
-
-/* ---------- 3D ---------- */
-/* Logo en métal : 12 tranches (du doré sombre au noir) = l'épaisseur ; il tourne vers la souris, se balance au repos,
-   un reflet glisse sur la face selon l'angle et son ombre se pose au sol à l'opposé */
 .hero-logo { position: relative; perspective: 1000px; --nx: 0; --ny: 0; }
 .logo-boite { transform-style: preserve-3d; transform: rotateX(var(--lx, 0deg)) rotateY(var(--ly, 0deg)); animation: flotte 7s ease-in-out 1.6s infinite, balance 9s ease-in-out 1.6s infinite; }
 .hero-logo.vise .logo-boite { animation-play-state: paused; }
@@ -607,9 +537,6 @@ html[data-sens="arriere"] main.glisse { animation-name: entree-arriere; }
   background: radial-gradient(closest-side, rgba(0, 0, 0, .75), transparent); transform: translateX(calc(var(--nx) * -40px)) scaleX(calc(1 - var(--nx) * var(--nx) * .4)); opacity: .9; }
 @keyframes flotte { 0%, 100% { translate: 0 0; } 50% { translate: 0 -10px; } }
 @keyframes balance { 0%, 100% { rotate: y -7deg; } 50% { rotate: y 7deg; } }
-
-/* Cartes 3D : inclinaison au ressort (variables posées par le script), reflet qui tourne avec la carte,
-   ombre qui part à l'opposé de la souris, titre et prix qui se détachent du fond */
 .incline { transform-style: preserve-3d; }
 .incline.en3d { transition: box-shadow .4s var(--sortie) !important;
   box-shadow: calc(var(--tx, 0) * -30px) calc(var(--ty, 0) * -30px + 30px) 60px -24px rgba(0, 0, 0, .95), 0 0 0 1px rgba(217, 170, 69, .25); }
@@ -630,9 +557,6 @@ html[data-sens="arriere"] main.glisse { animation-name: entree-arriere; }
 .article-b.en3d .infos-b { transform: translateZ(34px); }
 .rubrique.incline, .vip-carte.incline, .article-b.incline { transform: perspective(900px) rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg)); }
 .article-b.incline:hover { transform: perspective(900px) translateY(-6px) rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg)); }
-
-/* Tuiles « Choisis ta voie » : la couleur du métier monte du bas comme une lueur, le liseré du haut s'étire,
-   le sigle se soulève, la flèche arrive. Pas de remplissage plein. Nom complet sur une seule ligne. */
 .bande-armees a.tuile { position: relative; overflow: hidden; border-top: 0; padding: 26px 22px 24px; isolation: isolate; min-width: 0; }
 .bande-armees a.tuile::before { content: ""; position: absolute; inset: 0; z-index: -1; transform: none; opacity: 0;
   background: radial-gradient(130% 85% at 50% 125%, color-mix(in srgb, var(--c) 55%, transparent), transparent 68%); transition: opacity .45s var(--sortie); }
@@ -650,8 +574,6 @@ html[data-sens="arriere"] main.glisse { animation-name: entree-arriere; }
 .bande-armees a.tuile:hover .fleche, .bande-armees a.tuile:focus-visible .fleche { opacity: 1; transform: none; }
 @media (max-width: 1080px) { .bande-armees a.tuile span { font-size: 14px; } }
 @media (max-width: 640px) { .bande-armees { grid-template-columns: 1fr !important; } .bande-armees a.tuile span { font-size: 14px; } .bande-armees a.tuile { padding: 20px 18px; } }
-
-/* ---------- Boutique : véhicules et armes uniques ---------- */
 .desc-rayon { max-width: 68ch; margin: -8px 0 28px; color: var(--texte-2); }
 .desc-rayon b, .etapes-uniques b { color: var(--texte); }
 #b-uniques .vips { grid-template-columns: repeat(2, minmax(0, 1fr)); }
@@ -662,13 +584,8 @@ html[data-sens="arriere"] main.glisse { animation-name: entree-arriere; }
 .etapes-uniques p { margin: 0; color: var(--texte-2); font-size: 14.5px; line-height: 1.55; }
 @media (max-width: 960px) { .etapes-uniques { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 @media (max-width: 640px) { #b-uniques .vips, .etapes-uniques { grid-template-columns: 1fr; } }
-
-/* ---------- Habillage global ---------- */
-/* Grain très léger sur tout le site : la page a une matière, pas un noir plat */
 body::after { content: ""; position: fixed; inset: 0; z-index: 80; pointer-events: none; opacity: .055; mix-blend-mode: overlay;
   background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='g'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23g)'/%3E%3C/svg%3E"); }
-
-/* Accueil : la ville de Los Santos en bas du héros, deux plans qui bougent avec la souris, des fenêtres allumées */
 .hero > .cadre { padding-bottom: clamp(120px, 14vw, 200px); }
 .horizon { position: absolute; left: 0; right: 0; bottom: 4px; height: clamp(120px, 15vw, 230px); z-index: 0; pointer-events: none; overflow: hidden;
   -webkit-mask: linear-gradient(90deg, transparent, #000 12%, #000 88%, transparent); mask: linear-gradient(90deg, transparent, #000 12%, #000 88%, transparent); }
@@ -684,8 +601,6 @@ body::after { content: ""; position: fixed; inset: 0; z-index: 80; pointer-event
 @keyframes clignote { 0%, 100% { opacity: .9; } 50% { opacity: .1; } }
 .horizon svg { animation: monte-ville 1.4s .3s var(--sortie) both; }
 @keyframes monte-ville { from { transform: translateY(40%); opacity: 0; } }
-
-/* En-tête des pages intérieures : même lumière dorée que l'accueil, trait doré qui se trace sous le titre */
 main[data-vue] { position: relative; isolation: isolate; }
 .page-tete { position: relative; padding-top: 88px; }
 .page-tete::before { content: ""; position: absolute; z-index: -1; top: 0; bottom: 0; left: 50%; width: 100vw; transform: translateX(-50%);
@@ -693,8 +608,6 @@ main[data-vue] { position: relative; isolation: isolate; }
 .page-tete h1 { position: relative; display: inline-block; padding-bottom: 14px; }
 .page-tete h1::after { content: ""; position: absolute; left: 0; bottom: 0; width: 96px; height: 4px; background: var(--or); transform-origin: left; animation: trait .9s .25s var(--sortie) both; }
 .entete h1 { position: relative; }
-
-/* Tes premiers pas : une frise dorée qui se trace, chaque étape posée sur un repère */
 .etapes { position: relative; border-top: 0; padding-top: 34px; }
 .etapes::before { content: ""; position: absolute; left: 0; right: 0; top: 13px; height: 2px; background: var(--or); transform-origin: left; transform: scaleX(0); transition: transform 1.4s var(--sortie); }
 .etapes.vu::before, html:not(.anim) .etapes::before { transform: scaleX(1); }
@@ -702,22 +615,15 @@ main[data-vue] { position: relative; isolation: isolate; }
 .etapes > div { position: relative; }
 .etapes > div::before { content: ""; position: absolute; left: 0; top: -27px; width: 12px; height: 12px; background: var(--fond); border: 2px solid var(--jaune); transform: rotate(45deg); }
 .etapes b { font-size: 54px; }
-
-/* Filigrane : un grand mot détouré derrière la section */
 .filigrane { position: relative; }
 .filigrane::before { content: attr(data-filigrane); position: absolute; z-index: -1; right: -2%; top: 40px; font-family: var(--titre); font-weight: 700; text-transform: uppercase; line-height: .8;
   font-size: clamp(90px, 15vw, 230px); color: transparent; -webkit-text-stroke: 1px rgba(217, 170, 69, .14); white-space: nowrap; pointer-events: none; }
-
-/* Pied de page : le logo complet, une ligne dorée au-dessus */
 .pied { position: relative; }
 .pied::before { content: ""; position: absolute; left: 0; right: 0; top: -1px; height: 2px; background: var(--or); opacity: .7; }
 .marque-pied { display: inline-block; margin-bottom: 14px; }
 .marque-pied img { width: 220px; height: auto; display: block; }
-
-/* Une fois apparues, les cartes réagissent tout de suite au survol (sans le délai d'apparition) */
 .anim .vu.article-b, .anim .vu.vip-carte, .anim .vu.rubrique { transition: transform .45s var(--sortie), box-shadow .45s var(--sortie), opacity .7s ease; transition-delay: 0s; }
 .anim .vu.incline:hover { transition: transform .12s linear, box-shadow .45s var(--sortie); }
-
 @media (max-width: 1080px) { .apercu-ville { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 @media (max-width: 960px) { .hero > .cadre { grid-template-columns: 1fr; } .hero-logo { order: -1; } .logo-boite { max-width: 360px; } .hero-logo span { font-size: 15px; } }
 @media (max-width: 640px) { .filigrane::before { display: none; } .etapes > div::before, .etapes::before { display: none; } .etapes { padding-top: 0; } .apercu-ville { grid-template-columns: 1fr; } .braquages table { min-width: 620px; } }
@@ -737,7 +643,6 @@ main[data-vue] { position: relative; isolation: isolate; }
 </head>
 <body>
 
-
 <header class="nav">
   <div class="cadre">
     <a class="marque" href="#accueil"><img src="data:image/webp;base64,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" alt=""><span class="titre">Next <em>States</em></span></a>
@@ -756,8 +661,6 @@ main[data-vue] { position: relative; isolation: isolate; }
   </div>
 </header>
 <div class="etat" id="etat" hidden><div class="cadre"><i></i><span><b id="etat-titre"></b> : <span id="etat-texte"></span></span></div></div>
-
-<!-- ===== Accueil ===== -->
 <main id="vue-accueil" data-vue="accueil">
   <section class="hero">
     <div class="cadre">
@@ -777,22 +680,18 @@ main[data-vue] { position: relative; isolation: isolate; }
   </section>
   <div class="defile" aria-hidden="true"><div class="piste" id="defile"></div></div>
   <div class="cadre">
-
     <section class="bloc">
       <div class="bloc-tete"><h2 class="titre" data-reveal>Tes premiers pas</h2></div>
       <div class="etapes" id="etapes" data-reveal></div>
     </section>
-
     <section class="bloc">
       <div class="bloc-tete"><h2 class="titre" data-reveal>Choisis ta voie</h2><a href="#metiers">Les 16 métiers</a></div>
       <div class="bande-armees" id="bande-metiers"></div>
     </section>
-
     <section class="bloc filigrane" data-filigrane="Los Santos">
       <div class="bloc-tete"><h2 class="titre" data-reveal>Ce qui t'attend en ville</h2><a href="#ville">Tout voir</a></div>
       <div class="apercu-ville" id="apercu-ville"></div>
     </section>
-
     <section class="bloc">
       <div class="appel-regles">
         <div><h2 class="titre" data-reveal>Le règlement</h2><p id="appel-regles-texte">HRP, RP, métiers et illégal, avec le barème des sanctions. Cherche une règle directement :</p></div>
@@ -808,8 +707,6 @@ main[data-vue] { position: relative; isolation: isolate; }
     </div>
   </section>
 </main>
-
-<!-- ===== Règlement ===== -->
 <main id="vue-reglement" data-vue="reglement" class="vue-reglement" hidden>
   <div class="barre-regles"><span id="barre-chapitre">Règlement</span><button type="button" id="ouvrir-sommaire" aria-controls="cote" aria-expanded="false">Sommaire</button></div>
   <aside class="cote" id="cote">
@@ -836,8 +733,6 @@ main[data-vue] { position: relative; isolation: isolate; }
     </div>
   </div>
 </main>
-
-<!-- ===== La ville ===== -->
 <main id="vue-ville" data-vue="ville" hidden>
   <div class="cadre">
     <section class="page-tete"><h1 class="titre">La ville</h1><p id="ville-intro"></p><nav class="sous-nav" id="sous-nav-ville" aria-label="Rubriques de la ville"></nav></section>
@@ -847,16 +742,12 @@ main[data-vue] { position: relative; isolation: isolate; }
     <section class="bloc" id="v-pratique" style="padding-top:72px"><div class="bloc-tete"><h2 class="titre" data-reveal>Bon à savoir</h2></div><div class="roles" id="pratique"></div></section>
   </div>
 </main>
-
-<!-- ===== Métiers ===== -->
 <main id="vue-metiers" data-vue="metiers" hidden>
   <div class="cadre">
     <section class="page-tete"><h1 class="titre">Les métiers</h1><p>Services publics, entreprises, restauration : chaque métier recrute sur le Discord Next States. L'illégal ne se trouve pas ici, il se construit en jeu (art. 15.1).</p><nav class="sous-nav" id="sous-nav-metiers" aria-label="Groupes de métiers"></nav></section>
     <div id="liste-metiers"></div>
   </div>
 </main>
-
-<!-- ===== Boutique ===== -->
 <main id="vue-boutique" data-vue="boutique" hidden>
   <div class="cadre">
     <section class="page-tete">
@@ -868,8 +759,6 @@ main[data-vue] { position: relative; isolation: isolate; }
     <div id="rayons"></div>
   </div>
 </main>
-
-<!-- ===== Staff ===== -->
 <main id="vue-staff" data-vue="staff" hidden>
   <div class="cadre">
     <section class="page-tete"><h1 class="titre">Staff</h1><p id="staff-intro"></p></section>
@@ -878,15 +767,12 @@ main[data-vue] { position: relative; isolation: isolate; }
     <section class="bloc"><div class="candidature"><div><h2 class="titre">Rejoindre le staff</h2><p id="cand-texte"></p><a class="bouton plein lien-discord" href="#" target="_blank" rel="noopener">Postuler sur le Discord</a></div><ul class="carres" id="cand-points"></ul></div></section>
   </div>
 </main>
-
-<!-- ===== FAQ ===== -->
 <main id="vue-faq" data-vue="faq" hidden>
   <div class="cadre">
     <section class="page-tete"><h1 class="titre">FAQ</h1><p>Les questions qui reviennent le plus, avec l'article du règlement qui y répond. Pas de réponse ici : ouvre un ticket sur le Discord.</p></section>
     <section class="bloc" style="padding-top:48px"><div class="faq" id="faq"></div></section>
   </div>
 </main>
-
 <footer class="pied">
   <div class="cadre">
     <div><a class="marque-pied" id="marque-pied" href="#accueil" aria-label="Next States, accueil"></a><p>Serveur FiveM de roleplay américain. Next States n'est affilié ni à Rockstar Games ni à Cfx.re.</p></div>
@@ -894,14 +780,9 @@ main[data-vue] { position: relative; isolation: isolate; }
     <div><h4 class="etiquette">Nous suivre</h4><ul><li><a class="lien-discord" href="#" target="_blank" rel="noopener">Discord</a></li></ul></div>
   </div>
 </footer>
-
 <button type="button" class="haut-page" id="haut-page" aria-label="Revenir en haut du règlement" hidden><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="square" aria-hidden="true"><path d="M12 19V5M5 12l7-7 7 7"/></svg></button>
 <div class="toast" id="toast" role="status"></div>
-
 <script>
-/* Règlement Next States (RP US) : base rédigée le 19/12/2026, à faire relire par le staff.
-   Format : parties > chapitres > articles. "**texte**" = gras. Les sanctions sont le dernier chapitre (numéro calculé tout seul).
-   Pour modifier une règle : changer le texte ici, puis relancer « python construire.py ». */
 window.REGLEMENT = {
   maj: "20 décembre 2026",
   parties: [
@@ -1028,7 +909,6 @@ window.REGLEMENT = {
       ]
     }
   ],
-
   sanctions: {
     intro: "Barème indicatif : le staff adapte selon la gravité, le contexte et la récidive. Une accumulation de sanctions peut mener au ban définitif.",
     lignes: [
@@ -1048,15 +928,10 @@ window.REGLEMENT = {
     ]
   }
 };
-
 </script>
 <script>window.BOUTIQUE = {"date": "27/12/2026", "vip": [{"nom": "Silver VIP", "prix": 5000, "tier": "silver", "description": "Accès aux avantages VIP de base pour 30 jours.", "avantages": ["Salaire +35 %", "Inventaire +15 kg", "25 véhicules personnels (7 sans VIP)", "Concession -10 %", "Fourrière -50 %", "Attente au sol -43 %", "Jetons de la zone AFK x2", "Nitro toutes les 10 min (15 sans VIP)", "25 % de chance de garder chaque arme à l'hôpital", "Véhicule nettoyé à la sortie du garage", "Pilote automatique, mode drift, menu props, vente instantanée", "/report prioritaire"], "recommande": false}, {"nom": "Gold VIP", "prix": 8000, "tier": "gold", "description": "Tous les avantages Silver + réductions et cosmétiques pour 30 jours.", "avantages": ["Salaire +50 %", "Inventaire +15 kg", "50 véhicules personnels (7 sans VIP)", "Concession -20 %", "Fourrière -50 %", "Attente au sol -43 %", "Jetons de la zone AFK x2", "Nitro toutes les 5 min (15 sans VIP)", "50 % de chance de garder chaque arme à l'hôpital", "Skins d'armes", "Musique et vidéos en jeu (/pmms et boombox)", "Véhicule nettoyé à la sortie du garage", "Pilote automatique, mode drift, menu props, vente instantanée", "/report prioritaire"], "recommande": true}, {"nom": "Platinum VIP", "prix": 12000, "tier": "platinum", "description": "Tous les avantages Gold + accès exclusif Diamond pour 30 jours.", "avantages": ["Salaire +75 %", "Inventaire +15 kg", "75 véhicules personnels (7 sans VIP)", "Concession -20 %", "Fourrière -50 %", "Attente au sol -43 %", "Jetons de la zone AFK x2", "Nitro toutes les 3 min (15 sans VIP)", "Toutes ses armes gardées à l'hôpital", "Skins d'armes", "Musique et vidéos en jeu (/pmms et boombox)", "Véhicule nettoyé à la sortie du garage", "Pilote automatique, mode drift, menu props, vente instantanée", "/report prioritaire"], "recommande": false}], "packs": [{"nom": "Starter Pack Legal", "prix": 2500, "description": "Le pack ideal pour bien demarrer dans la legalite. Vehicule, argent propre et essentiels inclus.", "recommande": true, "contenu": ["25 000$", "Telephone", "Sac a dos", "Ticket custom", "Peinture cameleon x2", "Canne avancee", "Montre en or", "Bague diamant", "Cognoscenti Cabrio"]}, {"nom": "Starter Pack Illegal", "prix": 2500, "description": "Pour ceux qui preferent le cote obscur. Armes, argent sale et vehicule discret.", "recommande": false, "contenu": ["25 000$ sales", "Telephone", "Couteau", "Lockpick avance x5", "Thermite x2", "Cle USB hack x3", "Sac en toile x5", "Gilet pare-balles x2", "Primo"]}, {"nom": "Starter Pack", "prix": 1500, "description": "Un pack polyvalent avec des items exclusifs pour prendre de l'avance.", "recommande": false, "contenu": ["15 000$", "Telephone", "Radio", "Sac a dos", "Peinture cameleon", "Lingot d'or x2", "Diamant x3", "Jumelles"]}], "boosts": [{"nom": "Boost 1 Jour", "prix": 3000, "rarete": "RARE", "description": "Gains x1,5 : vente entreprise de run, vente drogue, vente chasse"}, {"nom": "Boost 7 Jour", "prix": 6000, "rarete": "EPIQUE", "description": "Gains x1,5 : vente entreprise de run, vente drogue, vente chasse"}, {"nom": "Boost 30 Jour", "prix": 22500, "rarete": "LEGENDAIRE", "description": "Gains x1,5 : vente entreprise de run, vente drogue, vente chasse"}], "vehicules": [{"nom": "Übermacht Sentinel CSL", "prix": 5500, "categorie": "Sportives", "image": "https://files.catbox.moe/dtiyjf.png"}, {"nom": "Übermacht M3 F80", "prix": 6000, "categorie": "Sportives", "image": "https://files.catbox.moe/hz41xn.png"}, {"nom": "Übermacht Cypher GTS", "prix": 4500, "categorie": "Sportives", "image": "https://files.catbox.moe/m0qkrq.png"}, {"nom": "Pfister Comet ST2", "prix": 5000, "categorie": "SUV", "image": "https://files.catbox.moe/btv050.png"}, {"nom": "BF Club 8S", "prix": 7000, "categorie": "Compactes", "image": "https://files.catbox.moe/4uuojd.png"}, {"nom": "Maibatsu Sunrise R", "prix": 4000, "categorie": "Compactes", "image": "https://files.catbox.moe/semcie.png"}, {"nom": "Karin Asterope RS", "prix": 8000, "categorie": "Berlines", "image": "https://files.catbox.moe/3cf6pc.png"}, {"nom": "Vapid Caracara", "prix": 5500, "categorie": "4x4", "image": "https://files.catbox.moe/fiq3xn.png"}, {"nom": "450 CRF", "prix": 2500, "categorie": "Motos", "image": "https://files.catbox.moe/edky0u.png"}, {"nom": "T-MAX 530", "prix": 3000, "categorie": "Motos", "image": "https://files.catbox.moe/u2rryu.png"}], "armes": [{"nom": "GAU-5A Purple Yokai", "prix": 5000, "categorie": "Fusils", "rarete": "RARE", "image": "https://files.catbox.moe/j95sf6.png"}, {"nom": "Zoro Rifle", "prix": 3000, "categorie": "Fusils", "rarete": "RARE", "image": "https://files.catbox.moe/62o0ii.png"}, {"nom": "M4A1 Jiaran", "prix": 1000, "categorie": "Fusils", "rarete": "UNCOMMON", "image": "https://files.catbox.moe/74q5ac.png"}, {"nom": "Carbine MK2 Chromed", "prix": 500, "categorie": "Fusils", "rarete": "EPIQUE", "image": "https://files.catbox.moe/oh0c4j.png"}, {"nom": "Carbine MK2 Printed", "prix": 8000, "categorie": "Fusils", "rarete": "UNCOMMON", "image": "https://files.catbox.moe/8ou23e.png"}, {"nom": "Benelli M4 Firestream", "prix": 12000, "categorie": "Fusils à pompe", "rarete": "LEGENDAIRE", "image": "https://files.catbox.moe/i4dw3b.png"}, {"nom": "Saiga 9 Kraken", "prix": 7500, "categorie": "Fusils à pompe", "rarete": "LEGENDAIRE", "image": "https://files.catbox.moe/imrmit.png"}, {"nom": "Colt M45A1", "prix": 15000, "categorie": "Pistolets", "rarete": "COMMUN", "image": "https://files.catbox.moe/ig8d5x.png"}]};</script>
 <script>
-/* Contenu du site Next States (hors règlement, qui est dans reglement.js ; la boutique est lue dans karat/ par construire.py).
-   Les chiffres viennent de la config Karat du serveur (karat-core/config, relue le 20/12/2026).
-   Pour changer un lien, l'état du serveur ou un texte : modifier ici, puis relancer « python construire.py ». */
 window.SITE = {
-  // État du serveur : ferme = true affiche le bandeau du haut et indique « en préparation ».
   etat: {
     ferme: true,
     titre: "Ouverture prochaine",
@@ -1066,7 +941,6 @@ window.SITE = {
     discord: "https://discord.gg/newstates",
     connexion: "cfx.re/join/xllqzym"
   },
-
   accueil: {
     accroche: ["Los Santos.", "Ton histoire."],
     texte: "Next States est un serveur FiveM de roleplay américain. Entre dans la police, sauve des vies avec l'EMS, monte ton entreprise ou fais ta place dans l'illégal. Ici, chaque scène compte.",
@@ -1077,8 +951,6 @@ window.SITE = {
       { t: "Passe ton permis", p: "Auto-école : voiture 500 $, moto 800 $, camion 1 500 $. Ensuite, la ville est à toi." }
     ]
   },
-
-  // Page « La ville » : ce qu'on fait en jeu, avec les chiffres du serveur.
   ville: {
     intro: "Tout ce que tu peux faire à Los Santos, du premier job au braquage de la Pacific. Les chiffres viennent directement du serveur.",
     groupes: [
@@ -1107,7 +979,6 @@ window.SITE = {
         { t: "Roxwood", p: "Toute une région en plus au nord de la carte, avec ses services et ses routes." }
       ]}
     ],
-    // Braquages : policiers en service exigés par le jeu, gains et délai avant de recommencer.
     braquages: [
       ["Supérette", "1", "1 000 à 2 000 $ en caisse", "1 h par joueur"],
       ["Banque Fleeca", "2", "10 000 à 15 000 $ en chariots, 5 000 à 10 000 $ au coffre", "5 h"],
@@ -1120,8 +991,6 @@ window.SITE = {
       ["Blanchiment", "L'argent sale se blanchit chez des contacts éloignés de la ville, avec une commission."]
     ]
   },
-
-  // Métiers du serveur (JobBuilder Karat). code = sigle affiché en grand.
   metiers: [
     { code: "LSPD", groupe: "Services publics", nom: "Los Santos Police Department", couleur: "#2f5fd6", ligne: "Police de la ville",
       texte: "Patrouilles, enquêtes, arrestations et gestion des braquages. Armurerie et casier de saisies au poste de Mission Row.",
@@ -1188,8 +1057,6 @@ window.SITE = {
       propose: ["Vente aux clients", "Gestion des stocks"],
       attend: ["Sens du commerce", "Présence régulière"] }
   ],
-
-  // Boutique : véhicules et armes uniques (même texte que le message 💰・boutique du Discord). Prix sur devis, pas en coins.
   uniques: {
     intro: "Tu veux un véhicule ou une arme que personne d'autre n'a ? Deux formules au choix, prix donné par le staff.",
     formules: [
@@ -1203,8 +1070,6 @@ window.SITE = {
       "Le staff valide ta demande et te donne le prix final, puis ton véhicule est préparé et ajouté en jeu."
     ]
   },
-
-  // Questions fréquentes. « art. 7.7 » devient un lien vers l'article.
   faq: [
     { q: "Le serveur est ouvert ?", r: "Next States est en préparation. L'ouverture sera annoncée sur le Discord." },
     { q: "Comment me connecter ?", r: "Ouvre FiveM, appuie sur F8 et tape la commande de connexion affichée sur l'accueil." },
@@ -1218,7 +1083,6 @@ window.SITE = {
     { q: "Le VIP donne-t-il un avantage ?", r: "Du confort (salaire, inventaire, véhicules, réductions, zone AFK x2) mais aucune immunité : mêmes règles pour tous (art. 3.3). Le détail est sur la page Boutique." },
     { q: "Comment devenir staff ?", r: "Ouvre un ticket « Recrutement Staff » sur le Discord et remplis la candidature." }
   ],
-
   staff: {
     intro: "L'équipe fait respecter le règlement, traite les tickets et organise la vie du serveur.",
     roles: [
@@ -1238,7 +1102,6 @@ window.SITE = {
     }
   }
 };
-
 </script>
 <script>
 (function () {
@@ -1251,17 +1114,12 @@ window.SITE = {
   var sans = function (s) { return String(s).normalize("NFD").replace(/[̀-ͯ]/g, "").toLowerCase(); };
   var carres = function (l) { return l.map(function (x) { return "<li>" + gras(x) + "</li>"; }).join(""); };
   var slug = function (s) { return sans(s).replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, ""); };
-  // Couleur du texte posé sur une couleur (noir sur clair, blanc sur foncé)
   var encre = function (hex) { var n = parseInt(hex.slice(1), 16), r = n >> 16, g = n >> 8 & 255, b = n & 255; return (r * 299 + g * 587 + b * 114) / 1000 > 150 ? "#111111" : "#ffffff"; };
   var eclaircir = function (hex) { var n = parseInt(hex.slice(1), 16), f = function (v) { return Math.round(v + (255 - v) * 0.35); }; return "rgb(" + f(n >> 16) + "," + f(n >> 8 & 255) + "," + f(n & 255) + ")"; };
   var nombre = function (n) { return Number(n || 0).toLocaleString("fr-FR"); };
-
-  // ---------- Toast + copie ----------
   var toastT;
   function toast(msg) { var t = $("toast"); t.textContent = msg; t.classList.add("vu"); clearTimeout(toastT); toastT = setTimeout(function () { t.classList.remove("vu"); }, 2400); }
   function copier(texte, ok, ko) { try { navigator.clipboard.writeText(texte).then(function () { toast(ok); }, function () { toast(ko); }); } catch (e) { toast(ko); } }
-
-  // ---------- Liens et état ----------
   tous(".lien-discord").concat([$("nav-discord")]).forEach(function (a) { a.href = S.liens.discord; });
   var cmd = "connect " + S.liens.connexion;
   $("connexion-cmd").textContent = cmd;
@@ -1273,18 +1131,14 @@ window.SITE = {
   st.hidden = false;
   st.className = "statut " + (S.etat.ferme ? "ferme" : "ouvert");
   st.querySelector("span").innerHTML = S.etat.ferme ? "<b>Serveur en préparation</b>" : "<b>Serveur ouvert</b>";
-
-  // ---------- Accueil ----------
   var A = S.accueil, M = S.metiers;
   $("accroche").innerHTML = '<span class="ligne"><span>' + esc(A.accroche[0]) + '</span></span><span class="ligne"><em>' + esc(A.accroche[1]) + "</em></span>";
   $("accueil-texte").textContent = A.texte;
   $("etapes").innerHTML = A.etapes.map(function (e, i) { return '<div data-reveal style="--i:' + i + '"><b>' + (i + 1) + "</b><h3>" + esc(e.t) + "</h3><p>" + esc(e.p) + "</p></div>"; }).join("");
-  // Aperçu de la ville : une colonne par rubrique, chaque ligne mène à la page La ville
   var V = S.ville;
   $("apercu-ville").innerHTML = V.groupes.map(function (g, i) {
     return '<a class="rubrique spot incline" data-reveal style="--i:' + i + '" href="#v-' + g.id + '"><h3>' + esc(g.t) + "</h3><ul>" + g.cartes.map(function (c) { return "<li>" + esc(c.t) + "</li>"; }).join("") + '</ul><span class="voir">Découvrir <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></a>';
   }).join("");
-  // Page La ville
   $("ville-intro").textContent = V.intro;
   $("sous-nav-ville").innerHTML = V.groupes.map(function (g) { return '<a href="#v-' + g.id + '">' + esc(g.t) + "</a>"; }).join("") + '<a href="#v-braquages">Braquages</a><a href="#v-pratique">Bon à savoir</a>';
   $("ville-groupes").innerHTML = V.groupes.map(function (g) {
@@ -1297,8 +1151,6 @@ window.SITE = {
   $("form-regles").addEventListener("submit", function (e) { e.preventDefault(); var q = $("q-regles").value.trim(); try { history.pushState(null, "", "#reglement"); } catch (er) {} route("reglement"); setTimeout(function () { $("cherche").value = q; cherche(); if (innerWidth <= 960) ouvrirSommaire(); else $("cherche").focus(); }, 30); });
   var morceau = M.map(function (m) { return '<span style="--c:' + eclaircir(m.couleur) + '"><b>' + esc(m.code) + "</b>" + esc(m.ligne) + "<i></i></span>"; }).join("");
   $("defile").innerHTML = morceau + morceau;
-
-  // ---------- Métiers (regroupés) ----------
   var groupes = [];
   M.forEach(function (m) { var g = groupes.filter(function (x) { return x.nom === m.groupe; })[0]; if (!g) groupes.push(g = { nom: m.groupe, liste: [] }); g.liste.push(m); });
   $("sous-nav-metiers").innerHTML = groupes.map(function (g) { return '<a href="#mg-' + slug(g.nom) + '">' + esc(g.nom) + "</a>"; }).join("");
@@ -1307,8 +1159,6 @@ window.SITE = {
       return '<article class="armee spot" data-reveal id="metier-' + m.code.toLowerCase() + '" style="--c:' + m.couleur + ";--c-ink:" + encre(m.couleur) + '"><div class="sigle"><b>' + esc(m.code) + "</b><small>" + esc(m.ligne) + '</small></div><div class="infos"><h2 class="titre">' + esc(m.nom) + "</h2><p>" + esc(m.texte) + '</p><div class="deux"><div><h3 class="etiquette">Ce que le métier propose</h3><ul class="carres">' + carres(m.propose) + '</ul></div><div><h3 class="etiquette">Ce qu\'il attend</h3><ul class="carres">' + carres(m.attend) + "</ul></div></div></div></article>";
     }).join("") + "</section>";
   }).join("");
-
-  // ---------- FAQ + staff ----------
   $("faq").innerHTML = S.faq.map(function (f) { return "<div data-reveal><h3>" + esc(f.q) + "</h3><p>" + gras(f.r) + "</p></div>"; }).join("");
   var T = S.staff;
   $("staff-intro").textContent = T.intro;
@@ -1316,8 +1166,6 @@ window.SITE = {
   $("contact").innerHTML = T.contact.map(function (c) { return "<div><h3>" + esc(c[0]) + "</h3><p>" + esc(c[1]) + "</p></div>"; }).join("");
   $("cand-texte").textContent = T.candidature.texte;
   $("cand-points").innerHTML = carres(T.candidature.points);
-
-  // ---------- Boutique (copie des fichiers Karat intégrée par construire.py) ----------
   var RARETE = { COMMUN: ["Commun", "#8a877e"], UNCOMMON: ["Peu commun", "#3aa66b"], RARE: ["Rare", "#2f6fd6"], EPIQUE: ["Épique", "#8e44ad"], LEGENDAIRE: ["Légendaire", "#d9aa45"] };
   var TIERS = { silver: "#b8bec7", gold: "#d9aa45", platinum: "#7fd3e0" };
   var imgSure = function (u) { return typeof u === "string" && /^https:\/\/[^\s"'<>]+$/.test(u) ? u : null; };
@@ -1357,8 +1205,6 @@ window.SITE = {
     $("source-boutique").querySelector("span").textContent = "Offres relevées sur le serveur le " + B.date + ".";
   }
   rendreBoutique();
-
-  // ---------- Règlement ----------
   var NIV = { grave: "Grave", lourd: "Lourd", moyen: "Moyen", leger: "Léger" };
   var html = "", nav = "", nbArt = 0, nbCh = 0, dernier = 0;
   R.parties.forEach(function (pa) {
@@ -1394,7 +1240,6 @@ window.SITE = {
   $("chiffres").innerHTML = '<div><b data-n="' + R.parties.length + '">' + R.parties.length + '</b>Parties</div><div><b data-n="' + nbCh + '">' + nbCh + '</b>Chapitres</div><div><b data-n="' + nbArt + '">' + nbArt + "</b>Articles</div>";
   $("parties").innerHTML = R.parties.map(function (pa) { return '<a href="#r-' + pa.id + '"><b>' + pa.code + "</b><strong>" + esc(pa.court) + "</strong><small>" + esc(pa.sous) + "</small></a>"; }).join("") + '<a href="#r-sanctions"><b>' + romS + '</b><strong>Sanctions</strong><small>Barème par infraction, du jail au ban</small></a>';
   $("appel-regles-texte").textContent = nbArt + " articles numérotés : HRP, RP, métiers, illégal et barème des sanctions. Cherche une règle directement :";
-
   $("contenu").addEventListener("click", function (e) {
     var ct = e.target.closest(".copier-texte");
     if (ct) {
@@ -1411,8 +1256,6 @@ window.SITE = {
     try { history.replaceState(null, "", "#" + b.dataset.id); } catch (er) {}
     copier(lien, "Lien de l'article " + b.dataset.no + " copié", "Article " + b.dataset.no + " : copie le lien dans la barre d'adresse");
   });
-
-  // Recherche
   var champ = $("cherche"), blocs = tous(".article, tr[data-texte]"), chapitres = tous(".chapitre"), parties = tous(".partie[id]");
   var origine = new Map();
   blocs.forEach(function (b) { if (b.classList.contains("article")) origine.set(b, b.querySelector(".corps").innerHTML); });
@@ -1459,16 +1302,12 @@ window.SITE = {
   champ.addEventListener("keydown", function (e) { if (e.key === "Escape") { champ.value = ""; cherche(); } if (e.key === "Enter") { var p = document.querySelector(".article:not([hidden]), tr[data-texte]:not([hidden])"); var c = p && p.closest(".chapitre"); if (c) { fermerSommaire(); c.scrollIntoView(); } } });
   $("effacer").addEventListener("click", function () { champ.value = ""; cherche(); champ.focus(); });
   document.addEventListener("keydown", function (e) { if (e.key === "/" && vue === "reglement" && !/input|textarea/i.test(document.activeElement.tagName)) { e.preventDefault(); ouvrirSommaire(); champ.focus(); } });
-
-  // Sommaire mobile
   var cote = $("cote"), btnSommaire = $("ouvrir-sommaire");
   function ouvrirSommaire() { cote.classList.add("ouvert"); btnSommaire.setAttribute("aria-expanded", "true"); }
   function fermerSommaire() { cote.classList.remove("ouvert"); btnSommaire.setAttribute("aria-expanded", "false"); }
   btnSommaire.addEventListener("click", function (e) { e.stopPropagation(); cote.classList.contains("ouvert") ? fermerSommaire() : ouvrirSommaire(); });
   $("sommaire").addEventListener("click", function (e) { if (e.target.closest("a")) fermerSommaire(); });
   document.addEventListener("click", function (e) { if (cote.classList.contains("ouvert") && !cote.contains(e.target)) fermerSommaire(); });
-
-  // Chapitre actif
   var liensCh = {};
   tous(".sommaire a").forEach(function (a) { liensCh[a.dataset.ch] = a; });
   var actif;
@@ -1487,12 +1326,7 @@ window.SITE = {
   function majHaut() { btnHaut.hidden = !(vue === "reglement" && window.scrollY > 900); }
   btnHaut.addEventListener("click", function () { window.scrollTo(0, 0); $("cherche").focus({ preventScroll: true }); });
   var raf; window.addEventListener("scroll", function () { cancelAnimationFrame(raf); raf = requestAnimationFrame(function () { majActif(); majHaut(); }); }, { passive: true });
-
-
-  // ---------- Effets au pointeur et 3D ----------
   var fin = matchMedia("(hover: hover) and (pointer: fine)").matches, calme = matchMedia("(prefers-reduced-motion: reduce)").matches;
-  // Cartes 3D (.incline) : elles suivent la souris avec un ressort (mouvement souple, pas saccadé).
-  // Le script donne la position (-0,5 à 0,5) ; le CSS en tire l'inclinaison, le reflet et l'ombre.
   var actives = new Set();
   function boucle() {
     actives.forEach(function (c) {
@@ -1517,17 +1351,12 @@ window.SITE = {
       if (c && !c.contains(e.relatedTarget)) viser(c, 0, 0);
     });
   }
-  // Éclat doré du logo : le reflet ne touche que les lettres (masque = le logo lui-même), rejoué au survol
   var hl = $("hero-logo"), hlImg = hl.querySelector("img");
   hl.style.setProperty("--logo", 'url("' + hlImg.src + '")');
-  // Logo du pied de page : copie de l'image du héros (intégrée une seule fois dans la page)
   var lp = hlImg.cloneNode(); lp.alt = ""; lp.removeAttribute("fetchpriority"); lp.loading = "lazy"; $("marque-pied").appendChild(lp);
   hl.addEventListener("pointerenter", function () { hl.classList.remove("brille"); void hl.offsetWidth; hl.classList.add("brille"); });
-  // Ville en deux plans : elle glisse un peu avec la souris (le plan avant bouge plus que le fond)
   var horizon = $("horizon");
   if (fin && !calme) document.querySelector(".hero").addEventListener("pointermove", function (e) { horizon.style.setProperty("--px", ((e.clientX / innerWidth) - 0.5).toFixed(3)); });
-  // Logo en métal : 12 tranches de plus en plus sombres forment la tranche, un reflet de lumière glisse sur la face
-  // selon l'angle, et une ombre au sol se déplace à l'opposé. Au repos, il se balance tout seul.
   var boite = hl.querySelector(".logo-boite");
   for (var n = 1; n <= 12; n++) { var tr8 = hlImg.cloneNode(); tr8.alt = ""; tr8.className = "epaisseur"; tr8.style.setProperty("--z", n); tr8.removeAttribute("fetchpriority"); boite.insertBefore(tr8, hlImg); }
   boite.insertAdjacentHTML("beforeend", '<i class="reflet" aria-hidden="true"></i>');
@@ -1549,14 +1378,11 @@ window.SITE = {
       if (Math.abs(cibleX - x3) > 0.002 || Math.abs(cibleY - y3) > 0.002) requestAnimationFrame(pas3d); else tourne = false;
     }
   }
-
-  // ---------- Navigation entre les vues (ancre de l'adresse) ----------
   var VUES = ["accueil", "ville", "metiers", "boutique", "reglement", "staff", "faq"], vue = null;
   var TITRES = { ville: "La ville", reglement: "Règlement", metiers: "Métiers", boutique: "Boutique", staff: "Staff", faq: "FAQ" };
   var menuBtn = $("menu-btn"), liens = $("liens");
   menuBtn.addEventListener("click", function (e) { e.stopPropagation(); var o = liens.classList.toggle("ouvert"); menuBtn.setAttribute("aria-expanded", o ? "true" : "false"); });
   document.addEventListener("click", function (e) { if (liens.classList.contains("ouvert") && !liens.contains(e.target)) { liens.classList.remove("ouvert"); menuBtn.setAttribute("aria-expanded", "false"); } });
-  // Apparition au défilement
   var apparition = null;
   if ("IntersectionObserver" in window && !matchMedia("(prefers-reduced-motion: reduce)").matches) {
     document.documentElement.classList.add("anim");
@@ -1564,7 +1390,6 @@ window.SITE = {
     tous("[data-reveal]").forEach(function (el) { apparition.observe(el); });
     setTimeout(function () { tous("[data-reveal]:not(.vu)").forEach(function (el) { var r = el.getBoundingClientRect(); if (r.top < innerHeight && r.bottom > 0) el.classList.add("vu"); }); }, 1200);
   }
-  // Compteurs qui défilent jusqu'à leur valeur
   function compter(racine) {
     tous(racine + " b[data-n]").forEach(function (b) {
       if (b.dataset.fait) return; b.dataset.fait = 1;
@@ -1573,7 +1398,6 @@ window.SITE = {
       (function pas(t) { var k = Math.min(1, (t - t0) / d); b.textContent = Math.round(fin * (1 - Math.pow(1 - k, 3))); if (k < 1) requestAnimationFrame(pas); })(t0);
     });
   }
-  // Curseur du menu
   var curseur = $("curseur");
   function placerCurseur() {
     var a = document.querySelector(".liens a.actif");
@@ -1581,7 +1405,6 @@ window.SITE = {
     curseur.style.width = a.offsetWidth + "px"; curseur.style.transform = "translateX(" + a.offsetLeft + "px)";
   }
   window.addEventListener("resize", placerCurseur);
-
   function route(forcee) {
     var h = typeof forcee === "string" ? forcee : decodeURIComponent(location.hash.slice(1)), cible = null, v;
     if (VUES.indexOf(h) !== -1) v = h;
@@ -1591,18 +1414,16 @@ window.SITE = {
     else if (/^v-/.test(h)) { v = "ville"; cible = document.getElementById(h); }
     else v = "accueil";
     var change = v !== vue;
-    // Sens du glissement : vers la gauche si la page est plus loin dans le menu, vers la droite sinon
     document.documentElement.dataset.sens = vue !== null && VUES.indexOf(v) < VUES.indexOf(vue) ? "arriere" : "avant";
     var doux = matchMedia("(prefers-reduced-motion: reduce)").matches;
     if (change && vue !== null && document.startViewTransition && !doux) {
       vue = v;
       var tr = document.startViewTransition(function () { appliquer(v, cible, change); });
-      tr.ready.catch(function () {}); tr.finished.catch(function () {}); // transition annulée (fenêtre redimensionnée) : pas d'erreur
+      tr.ready.catch(function () {}); tr.finished.catch(function () {});
       return;
     }
     var avant = vue; vue = v;
     appliquer(v, cible, change);
-    // Navigateurs sans View Transitions : la nouvelle page glisse quand même
     if (change && avant !== null && !doux) { var m = $("vue-" + v); m.classList.remove("glisse"); void m.offsetWidth; m.classList.add("glisse"); }
   }
   function appliquer(v, cible, change) {
@@ -1619,7 +1440,6 @@ window.SITE = {
     majActif(); majHaut(); placerCurseur();
     if (v === "reglement") compter(".chiffres");
   }
-  // Liens internes : on change de vue nous-mêmes (marche aussi quand l'adresse ne peut pas changer).
   document.addEventListener("click", function (e) {
     var a = e.target.closest('a[href^="#"]'); if (!a || e.defaultPrevented) return;
     var h = a.getAttribute("href").slice(1); if (!h) return;
