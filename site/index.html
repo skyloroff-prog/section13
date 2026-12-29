@@ -689,7 +689,7 @@ main[data-vue] { position: relative; isolation: isolate; overflow-x: clip; }
       <div class="etapes" id="etapes" data-reveal></div>
     </section>
     <section class="bloc">
-      <div class="bloc-tete"><h2 class="titre" data-reveal>Choisis ta voie</h2><a href="#metiers">Les 16 métiers</a></div>
+      <div class="bloc-tete"><h2 class="titre" data-reveal>Choisis ta voie</h2><a href="#metiers">Les 19 métiers</a></div>
       <div class="bande-armees" id="bande-metiers"></div>
     </section>
     <section class="bloc filigrane" data-filigrane="Los Santos">
@@ -853,16 +853,16 @@ window.REGLEMENT = {
           { t: "Win RP", p: ["Perdre une scène fait partie du jeu. Refuser une arrestation, un braquage ou une défaite par tous les moyens est sanctionné."] },
           { t: "Combat log", p: ["Se déconnecter pendant une scène (poursuite, otage, arrestation) est interdit. En cas de crash, reconnectez-vous et prévenez le staff avec un /report."] },
           { t: "NLR", p: ["Après une mort, votre personnage oublie la scène qui y a mené. Vous ne revenez pas sur les lieux pendant **15 minutes** et vous ne vous vengez pas."] },
-          { t: "Coma et réanimation", p: ["À terre, vous attendez les secours (entre 6 et 15 minutes selon le nombre d'EMS en service). Si l'EMS vous réanime, vous gardez vos souvenirs mais pas la force de reprendre le combat."] }
+          { t: "Coma et réanimation", p: ["À terre, vous attendez les secours (entre 6 et 15 minutes selon le nombre de secouristes en service). Si les secours vous réaniment, vous gardez vos souvenirs mais pas la force de reprendre le combat."] }
         ]},
         { n: 8, titre: "Zones et lieux", articles: [
-          { t: "Zones sécurisées", p: ["Hôpitaux, postes de police (LSPD et BCSO), Gouvernement, parking de la plage, Burger Shot, LS Custom, Benny's, Unicorn et les services de Roxwood : aucune agression, aucun braquage, aucun vol de véhicule.", "Une scène commencée dehors ne se poursuit pas à l'intérieur d'une zone sécurisée pour se mettre à l'abri."] },
+          { t: "Zones sécurisées", p: ["Hôpitaux, postes des forces de l'ordre (LSPD et Guardia Nacional), Gouvernement, parking de la plage, Burger Shot, LS Custom, Benny's, Unicorn et les services de Roxwood : aucune agression, aucun braquage, aucun vol de véhicule.", "Une scène commencée dehors ne se poursuit pas à l'intérieur d'une zone sécurisée pour se mettre à l'abri."] },
           { t: "Zone AFK", p: ["La zone AFK sert à attendre sans risque. Aucune scène, aucun commerce ni aucune agression à l'intérieur. Rester connecté sans jouer ailleurs qu'en zone AFK est interdit."] },
           { t: "Lieux de travail", p: ["Les entreprises et services publics ne se braquent pas pendant leur service, sauf scène validée par le staff."] }
         ]},
         { n: 9, titre: "Véhicules", articles: [
           { t: "Conduite réaliste", p: ["Une voiture de sport ne roule pas en montagne, un véhicule accidenté ne repart pas à fond. On respecte un minimum la physique."] },
-          { t: "Vol de véhicule", p: ["Voler un véhicule vide est possible hors zone sécurisée. Voler un véhicule de service (police, EMS) est interdit sans scène."] },
+          { t: "Vol de véhicule", p: ["Voler un véhicule vide est possible hors zone sécurisée. Voler un véhicule de service (police, secours) est interdit sans scène."] },
           { t: "Tir depuis un véhicule", p: ["Le conducteur ne tire pas. Les passagers peuvent tirer seulement dans une scène déjà engagée."] },
           { t: "Véhicules volants et bateaux", p: ["Hélicoptères et avions sont réservés aux métiers et aux personnes qui ont la licence RP correspondante."] }
         ]},
@@ -884,13 +884,13 @@ window.REGLEMENT = {
       sous: "Police, secours, entreprises, gangs et braquages",
       chapitres: [
         { n: 12, titre: "Forces de l'ordre", articles: [
-          { t: "Recrutement", p: ["LSPD et BCSO recrutent par le Discord. Il faut un casier propre en RP et un minimum de maturité."] },
+          { t: "Recrutement", p: ["Le LSPD et la Guardia Nacional recrutent par le Discord. Il faut un casier propre en RP et un minimum de maturité."] },
           { t: "Usage de la force", p: ["Les forces de l'ordre utilisent la force de façon proportionnée : sommation, taser, puis arme si la vie est en danger."] },
           { t: "Arrestation", p: ["Un suspect menotté a droit à ses droits RP (silence, avocat). La fouille et la saisie se font au poste ou sur place, dans la scène."] },
           { t: "Neutralité", p: ["Un policier ne travaille pas pour un gang. Hors corruption validée par le staff, aucune information ne sort du service."] }
         ]},
         { n: 13, titre: "Secours", articles: [
-          { t: "EMS intouchables", p: ["Les EMS en service ne sont ni pris en otage, ni volés, ni visés. Ils interviennent une fois la scène terminée ou sécurisée."] },
+          { t: "Secours intouchables", p: ["Les secouristes (SAMS et EMS) en service ne sont ni pris en otage, ni volés, ni visés. Ils interviennent une fois la scène terminée ou sécurisée."] },
           { t: "Soins", p: ["Un joueur soigné joue sa convalescence : pas de reprise d'un combat juste après la réanimation."] }
         ]},
         { n: 14, titre: "Entreprises", articles: [
@@ -901,12 +901,12 @@ window.REGLEMENT = {
           { t: "Gangs et organisations", p: ["Un gang se crée par ticket avec un dossier (nom, membres, territoire, histoire). Il a un chef qui répond de son groupe."] },
           { t: "Effectif", p: ["Une organisation compte **8 membres actifs au maximum** sur une même scène."] },
           { t: "Territoires", p: ["Un conflit de territoire se joue sur la durée, avec des raisons RP. Pas de guerre ouverte sans validation du staff."] },
-          { t: "Drogue et trafic", p: ["La vente de drogue se fait aux points prévus en jeu ou en RP avec des joueurs, jamais dans une zone sécurisée."] }
+          { t: "Drogue et trafic", p: ["La vente de drogue se fait dans la rue avec la commande /vendre, ou en RP avec des joueurs, jamais dans une zone sécurisée."] }
         ]},
         { n: 16, titre: "Braquages", articles: [
-          { t: "Policiers en service", p: ["Un braquage demande un **minimum de policiers en service**, vérifié par le jeu : **1** pour une supérette, **2** pour une Fleeca, **5** pour la Pacific Standard.", "Pour la bijouterie Vangelico, il faut au moins **2 policiers** en service."] },
-          { t: "Braqueurs", p: ["Supérette : 1 à 3 braqueurs. Bijouterie et Fleeca : 2 à 5. Pacific : 4 à 8."] },
-          { t: "Délai", p: ["Le jeu impose un délai avant de recommencer : 1 heure par joueur pour une supérette, 5 heures pour une Fleeca, 7 jours pour la Pacific Standard.", "Un même groupe attend aussi **2 heures** entre deux braquages, toutes cibles confondues."] },
+          { t: "Policiers en service", p: ["Un braquage demande un **minimum de policiers en service**, vérifié par le jeu : **2** pour une Fleeca, **5** pour la Pacific Standard.", "Pour la bijouterie Vangelico, il faut au moins **2 policiers** en service."] },
+          { t: "Braqueurs", p: ["Bijouterie et Fleeca : 2 à 5 braqueurs. Pacific : 4 à 8."] },
+          { t: "Délai", p: ["Le jeu impose un délai avant de recommencer : 5 heures pour une Fleeca, 7 jours pour la Pacific Standard.", "Un même groupe attend aussi **2 heures** entre deux braquages, toutes cibles confondues."] },
           { t: "Négociation", p: ["Avant tout tir, une négociation a lieu. Les otages ne sont pas des complices."] },
           { t: "Fusillade", p: ["Une fusillade reste l'issue d'une négociation ratée, pas l'objectif de la scène."] }
         ]}
@@ -947,7 +947,7 @@ window.SITE = {
   },
   accueil: {
     accroche: ["Los Santos.", "Ton histoire."],
-    texte: "Next States est un serveur FiveM de roleplay américain. Entre dans la police, sauve des vies avec l'EMS, monte ton entreprise ou fais ta place dans l'illégal. Ici, chaque scène compte.",
+    texte: "Next States est un serveur FiveM de roleplay américain. Entre dans la police, sauve des vies avec le SAMS, monte ton entreprise ou fais ta place dans l'illégal. Ici, chaque scène compte.",
     etapes: [
       { t: "Rejoins le Discord", p: "Annonces, tickets et recrutements des métiers passent par le Discord Next States." },
       { t: "Lis le règlement", p: "Chaque article est numéroté : le staff s'y réfère en ticket." },
@@ -972,7 +972,9 @@ window.SITE = {
       ]},
       { id: "illegal", t: "L'illégal", cartes: [
         { t: "Laboratoires", p: "Weed, coke et meth : des labos à faire tourner en équipe, de la culture à la vente." },
-        { t: "Territoires", p: "Vente de rue aux habitants : 65 % acceptent, 25 % refusent, 10 % appellent la police." },
+        { t: "Vente de rue", p: "Tape /vendre où tu veux : les clients viennent à toi et tu négocies. Il faut 2 policiers en service, et chaque vente a 60 % de chance de les alerter." },
+        { t: "Prix du pochon", p: "Weed 130 à 150 $, coke 200 à 230 $, meth 250 à 280 $, en argent sale. Le client pressé paie plus, le radin moins." },
+        { t: "Quartiers", p: "Le groupe qui vend le plus dans un quartier finit par le tenir, et y gagne 10 % de plus sur ses ventes." },
         { t: "Marché noir", p: "Outils de braquage, munitions et armes blanches, payés en argent sale." },
         { t: "Tablette illégale", p: "Crews, missions, crypto, labos, territoires et classement de ton organisation." }
       ]},
@@ -984,12 +986,11 @@ window.SITE = {
       ]}
     ],
     braquages: [
-      ["Supérette", "1", "1 000 à 2 000 $ en caisse", "1 h par joueur"],
       ["Banque Fleeca", "2", "10 000 à 15 000 $ en chariots, 5 000 à 10 000 $ au coffre", "5 h"],
       ["Pacific Standard", "5", "2 500 à 5 000 $ par chariot, 5 000 à 10 000 $ au coffre", "7 jours"]
     ],
     pratique: [
-      ["Mort et hôpital", "À terre, tu attends l'EMS (entre 6 et 15 minutes selon le nombre d'EMS en service). Soins à l'hôpital 500 $, facture de réanimation 600 $."],
+      ["Mort et hôpital", "À terre, tu attends les secours (entre 6 et 15 minutes selon le nombre de secouristes en service). Soins à l'hôpital 500 $, facture de réanimation 600 $."],
       ["Véhicules", "7 véhicules personnels au maximum, jusqu'à 75 avec le VIP."],
       ["Zones sécurisées", "Hôpitaux, postes de police, Gouvernement, parking de la plage, Burger Shot, LS Custom, Benny's, Unicorn et Roxwood."],
       ["Blanchiment", "L'argent sale se blanchit chez des contacts éloignés de la ville, avec une commission."]
@@ -1000,14 +1001,18 @@ window.SITE = {
       texte: "Patrouilles, enquêtes, arrestations et gestion des braquages. Armurerie et casier de saisies au poste de Mission Row.",
       propose: ["12 grades, de la recrue au chef de service", "Armurerie et saisies au poste", "Dispatch des appels en ville", "Négociations et interventions sur les braquages"],
       attend: ["Un casier RP propre", "Usage proportionné de la force", "Présence régulière"] },
-    { code: "BCSO", groupe: "Services publics", nom: "Blaine County Sheriff's Office", couleur: "#8a6d3b", ligne: "Shérif du comté",
-      texte: "Le bureau du shérif tient le comté de Blaine depuis Sandy Shores, avec sa propre armurerie.",
-      propose: ["Patrouilles dans le comté", "Poursuites et contrôles routiers", "Appui du LSPD sur les grosses opérations"],
+    { code: "GN", groupe: "Services publics", nom: "Guardia Nacional", couleur: "#8a6d3b", ligne: "Forces de l'ordre du nord",
+      texte: "Au nord de la carte, c'est le Mexique, et c'est la Guardia Nacional qui y fait la loi depuis Sandy Shores, avec sa propre armurerie.",
+      propose: ["Patrouilles dans le nord", "Poursuites et contrôles routiers", "Appui du LSPD sur les grosses opérations"],
       attend: ["Un casier RP propre", "Discipline", "Esprit d'équipe"] },
-    { code: "EMS", groupe: "Services publics", nom: "Services médicaux d'urgence", couleur: "#d63a3a", ligne: "Secours et hôpital",
-      texte: "Réanimations, soins et transports. Plus il y a d'EMS en service, plus les blessés peuvent attendre les secours.",
+    { code: "SAMS", groupe: "Services publics", nom: "San Andreas Medical Services", couleur: "#d63a3a", ligne: "Secours et hôpital",
+      texte: "Réanimations, soins et transports en ville. Plus il y a de secouristes en service, plus les blessés peuvent attendre les secours.",
       propose: ["Interventions et réanimations", "Pharmacie de l'hôpital", "Brancards et véhicules de secours"],
-      attend: ["Calme sous la pression", "Neutralité : les EMS soignent tout le monde", "Présence régulière"] },
+      attend: ["Calme sous la pression", "Neutralité : on soigne tout le monde", "Présence régulière"] },
+    { code: "EMS", groupe: "Services publics", nom: "EMS", couleur: "#c2562f", ligne: "Secours et hôpital du nord",
+      texte: "Les secours du nord de la carte. Loin de la ville, ce sont eux qui arrivent les premiers sur les accidents et les fusillades.",
+      propose: ["Interventions et réanimations", "Soins à l'hôpital du nord", "Transport des blessés"],
+      attend: ["Calme sous la pression", "Neutralité : on soigne tout le monde", "Présence régulière"] },
     { code: "GOUV", groupe: "Services publics", nom: "Gouvernement", couleur: "#5b6f8a", ligne: "Administration de la ville",
       texte: "Le gouvernement de Los Santos gère la ville, ses finances et ses grandes décisions, depuis un bâtiment sécurisé.",
       propose: ["Lois, taxes et budget", "Protection rapprochée et armurerie", "Événements officiels"],
@@ -1020,8 +1025,8 @@ window.SITE = {
       texte: "Préparations, lowriders et améliorations, en zone sécurisée.",
       propose: ["Améliorations avancées", "Réparations", "Annonces « en service » en ville"],
       attend: ["Sérieux avec les clients", "Présence régulière"] },
-    { code: "MECA", groupe: "Garages et commerces", nom: "Mécano", couleur: "#e0952a", ligne: "Dépannage",
-      texte: "Dépannage et réparation partout en ville, là où les clients tombent en panne.",
+    { code: "MX", groupe: "Garages et commerces", nom: "MX Auto", couleur: "#e0952a", ligne: "Garage et dépannage",
+      texte: "Un garage pour réparer ton véhicule, et te dépanner là où tu tombes en panne.",
       propose: ["Dépannages sur appel", "Réparations rapides", "Remorquage"],
       attend: ["Réactivité", "Présence régulière"] },
     { code: "AUTO", groupe: "Garages et commerces", nom: "Concessionnaire", couleur: "#d9aa45", ligne: "Vente de véhicules",
@@ -1040,11 +1045,19 @@ window.SITE = {
       texte: "Récolte du raisin dans la zone de culture, production et vente du vin.",
       propose: ["Récolte en zone de farm", "Production", "Vente aux commerces"],
       attend: ["Régularité", "Sens du commerce"] },
+    { code: "LTD", groupe: "Garages et commerces", nom: "Supérettes LTD", couleur: "#d24b3e", ligne: "Boissons, snacks et fête",
+      texte: "Cinq magasins tenus par des joueurs : Little Seoul, Ballas, Mirror Park, Richman Glen et Grapeseed. Chaque LTD a son patron, son stock et ses prix.",
+      propose: ["Vente à la caisse", "Commandes à aller chercher chez le fournisseur", "Prix choisis par le patron", "Rayon fête avec 16 feux d'artifice et pétards"],
+      attend: ["Sérieux avec les clients", "Un magasin approvisionné", "Présence régulière"] },
+    { code: "PAWN", groupe: "Garages et commerces", nom: "Pawn Shop", couleur: "#3f7a70", ligne: "Achat et revente",
+      texte: "La boutique qui achète pour revendre plus cher : boombox, jumelles, détecteurs de métaux, matériel de pêche, et bijoux à écouler chez un grossiste.",
+      propose: ["Achat et revente d'objets", "Matériel de pêche, de la canne simple à la canne de maître", "Revente des bijoux au grossiste", "Une entreprise à faire tourner"],
+      attend: ["Sens de la négociation", "Présence régulière"] },
     { code: "BURG", groupe: "Restauration et nuit", nom: "Burger Shot", couleur: "#e2a93b", ligne: "Fast-food",
       texte: "Le fast-food de la ville, avec sa caisse enregistreuse et sa zone sécurisée.",
       propose: ["Service et caisse", "Cuisine et stocks", "Livraisons"],
       attend: ["Bonne humeur", "Présence régulière"] },
-    { code: "PIZZ", groupe: "Restauration et nuit", nom: "Pizzeria", couleur: "#c0392b", ligne: "Restaurant",
+    { code: "LOCA", groupe: "Restauration et nuit", nom: "Pizza Loca", couleur: "#c0392b", ligne: "Pizzeria",
       texte: "Pizzas sur place et en livraison.",
       propose: ["Service et caisse", "Cuisine et stocks"],
       attend: ["Bonne humeur", "Présence régulière"] },
@@ -1056,10 +1069,10 @@ window.SITE = {
       texte: "Le club de la ville : bar, spectacles et soirées, en zone sécurisée.",
       propose: ["Bar et caisse", "Soirées et événements", "Sécurité de l'établissement"],
       attend: ["Maturité", "Présence le soir"] },
-    { code: "WIW", groupe: "Restauration et nuit", nom: "Wiwang", couleur: "#ff6a1a", ligne: "Commerce",
-      texte: "Un commerce de la ville avec sa caisse enregistreuse.",
-      propose: ["Vente aux clients", "Gestion des stocks"],
-      attend: ["Sens du commerce", "Présence régulière"] }
+    { code: "WIW", groupe: "Restauration et nuit", nom: "Wiwang", couleur: "#ff6a1a", ligne: "Bar et soirées",
+      texte: "Un bar pour boire un verre et finir la soirée.",
+      propose: ["Bar et caisse", "Soirées et événements", "Gestion des stocks"],
+      attend: ["Bonne humeur", "Présence le soir"] }
   ],
   uniques: {
     intro: "Tu veux un véhicule ou une arme que personne d'autre n'a ? Deux formules au choix, prix donné par le staff.",
@@ -1078,9 +1091,10 @@ window.SITE = {
     { q: "Le serveur est ouvert ?", r: "Next States est en préparation. L'ouverture sera annoncée sur le Discord." },
     { q: "Comment me connecter ?", r: "Ouvre FiveM, appuie sur F8 et tape la commande de connexion affichée sur l'accueil." },
     { q: "Avec quoi je commence ?", r: "3 000 $, un vélo, 15 sandwichs et 15 bouteilles d'eau. Passe ensuite ton permis à l'auto-école (500 $ pour la voiture)." },
-    { q: "Comment entrer dans la police ou l'EMS ?", r: "Les recrutements passent par le Discord. Il faut un casier RP propre et un minimum de maturité (art. 12.1)." },
+    { q: "Comment entrer dans la police ou les secours ?", r: "Les recrutements passent par le Discord. Il faut un casier RP propre et un minimum de maturité (art. 12.1)." },
     { q: "Comment créer mon entreprise ou mon gang ?", r: "Par ticket sur le Discord, avec un dossier : nom, membres, projet ou territoire, histoire (art. 15.1)." },
-    { q: "Combien de policiers faut-il pour un braquage ?", r: "1 pour une supérette, 2 pour une Fleeca et 5 pour la Pacific Standard (art. 16.1)." },
+    { q: "Comment vendre de la drogue ?", r: "Avec la commande /vendre, presque partout sur la carte. Il faut 2 policiers en service, et 60 % des ventes les alertent. Jamais en zone sécurisée (art. 15.4)." },
+    { q: "Combien de policiers faut-il pour un braquage ?", r: "2 pour une Fleeca ou la bijouterie, 5 pour la Pacific Standard (art. 16.1)." },
     { q: "Combien de temps dure le NLR ?", r: "15 minutes après ta mort, sans revenir sur les lieux ni te venger (art. 7.7)." },
     { q: "J'ai crash pendant une scène ?", r: "Reconnecte-toi et préviens le staff avec un /report. Une déconnexion volontaire est un combat log (art. 7.6)." },
     { q: "Comment signaler un joueur ?", r: "En jeu avec /report, ou par ticket sur le Discord avec un REC de la scène complète, audio des deux côtés (art. 4.2)." },
